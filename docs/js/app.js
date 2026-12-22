@@ -46,6 +46,7 @@
     return p.availability === 'Few left' ? 'few' : (p.availability === 'Sold out' ? 'out' : 'in');
   }
   function availText(p) {
+    if (!p.availability) return '';
     if (p.availabilityLabel) return p.availabilityLabel;
     return ST.availability[availKey(p)];
   }
@@ -239,7 +240,7 @@
       return '<li class="fact-card"><span class="fact-card__icon">' + icon(c.icon) + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.text) + '</p></li>';
     }).join('');
     var voice = C.stefano.voice.map(function (v) {
-      return '<article class="voice-card"><h3>' + esc(v.heading) + '</h3><p class="placeholder-text">' + esc(v.text) + '</p><p class="voice-card__note">' + esc(v.note) + '</p></article>';
+      return '<article class="voice-card"><h3>' + esc(v.heading) + '</h3><p class="voice-card__text">' + esc(v.text) + '</p><p class="voice-card__note">' + esc(v.note) + '</p></article>';
     }).join('');
     return '' +
       '<section class="section section--white" id="stefano" aria-labelledby="stefanoTitle" data-reveal>' +
@@ -269,7 +270,7 @@
       return '<label class="pill"><input type="radio" name="book-format" value="' + esc(f) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(f) + '</span></label>';
     }).join('');
     var frames = C.book.peek.frames.map(function (t) {
-      return '<li class="peek__frame">' + icon('book') + '<span class="ph-tag">' + esc(t) + '</span></li>';
+      return '<li class="peek__frame">' + icon('book') + '<span class="peek__quote">' + esc(t) + '</span></li>';
     }).join('');
     return '' +
       '<section class="section section--green book" id="the-book" aria-labelledby="bookTitle" data-reveal>' +
@@ -298,8 +299,7 @@
               '</div>' +
               '<div class="book-buy">' +
                 '<div class="book-buy__info">' +
-                  '<p class="placeholder-text book-price" id="bookPrice"></p>' +
-                  '<p class="placeholder-text book-avail" id="bookAvail"></p>' +
+                  '<p class="price book-price" id="bookPrice"></p>' +
                 '</div>' +
                 '<button type="button" class="btn btn--primary btn--big" data-action="add-book">' + icon('heart') + '<span>' + esc(C.book.reserveLabel) + '</span></button>' +
               '</div>' +
@@ -308,7 +308,7 @@
           '</div>' +
           '<div class="peek">' +
             '<h3 class="peek__title">' + esc(C.book.peek.title) + '</h3>' +
-            '<p class="placeholder-text">' + esc(C.book.peek.text) + '</p>' +
+            '<p class="peek__lead">' + esc(C.book.peek.text) + '</p>' +
             '<ul class="peek__frames">' + frames + '</ul>' +
           '</div>' +
         '</div>' +
@@ -386,8 +386,8 @@
         '<div class="product-card__body">' +
           '<p class="tag">' + esc(p.category || ST.categoryFallback) + '</p>' +
           '<h3 class="product-card__name">' + esc(p.name) + '</h3>' +
-          '<p class="price' + (isNum(p.price) ? '' : ' price--tbc') + '">' + esc(priceText(p)) + '</p>' +
-          '<p class="avail avail--' + availKey(p) + '">' + esc(availText(p)) + '</p>' +
+          '<p class="price' + (isNum(p.price) || p.priceLabel ? '' : ' price--tbc') + '">' + esc(priceText(p)) + '</p>' +
+          (availText(p) ? '<p class="avail avail--' + availKey(p) + '">' + esc(availText(p)) + '</p>' : '') +
           '<p class="product-card__desc">' + esc(p.short) + '</p>' +
           (p.long ? '<p class="product-card__desc product-card__desc--more">' + esc(p.long) + '</p>' : '') +
           '<p class="product-card__get"><strong>' + esc(C.shop.grid.whatYouGet) + ':</strong> ' + esc(p.whatYouGet) + '</p>' +
@@ -427,13 +427,20 @@
 
   function bundlesHTML() {
     var cards = C.bundles.items.map(function (b, i) {
+      var opts = (b.variants || []).map(function (v, j) {
+        return '<option value="' + j + '">' + esc(v.label + ' · ' + C.ui.priceSign(v.price)) + '</option>';
+      }).join('');
+      var picker = (b.variants && b.variants.length > 1)
+        ? '<label class="select-field"><span>' + esc(C.bundles.variantLabel) + '</span>' + '<select data-bundle-variant="' + i + '">' + opts + '</select></label>'
+        : '';
       return '' +
         '<li class="bundle-card" style="--glow:' + esc(b.glow) + '">' +
           '<span class="bundle-card__icon">' + icon(b.icon) + '</span>' +
           '<p class="tag">' + esc(fmt(C.bundles.ideaLabel, { n: i + 1, idea: b.idea })) + '</p>' +
-          '<h3 class="placeholder-text">' + esc(C.bundles.namePlaceholder) + '</h3>' +
-          '<p class="placeholder-text">' + esc(fmt(C.bundles.contentsTemplate, { n: i + 1 })) + '</p>' +
-          '<p class="price price--tbc">' + esc(C.bundles.pricePlaceholder) + '</p>' +
+          '<h3>' + esc(b.name) + '</h3>' +
+          '<p class="bundle-card__contents">' + esc(b.contents) + '</p>' +
+          '<p class="price">' + esc(b.priceLabel) + '</p>' +
+          picker +
           '<button type="button" class="btn btn--outline" data-action="add-bundle" data-bundle="' + i + '">' + icon('gift') + '<span>' + esc(C.bundles.askLabel) + '</span></button>' +
         '</li>';
     }).join('');
@@ -986,8 +993,8 @@
         '<button type="button" class="icon-btn detail__close" data-action="stage-close" aria-label="' + esc(ST.close) + '">' + icon('close') + '</button>' +
       '</div>' +
       '<h3 class="detail__name">' + esc(p.name) + '</h3>' +
-      '<p class="price' + (isNum(p.price) ? '' : ' price--tbc') + '">' + esc(priceText(p)) + '</p>' +
-      '<p class="avail avail--' + availKey(p) + '">' + esc(availText(p)) + '</p>' +
+      '<p class="price' + (isNum(p.price) || p.priceLabel ? '' : ' price--tbc') + '">' + esc(priceText(p)) + '</p>' +
+      (availText(p) ? '<p class="avail avail--' + availKey(p) + '">' + esc(availText(p)) + '</p>' : '') +
       '<p class="detail__desc">' + esc(p.short) + '</p>' +
       (p.long ? '<p class="detail__desc detail__long">' + esc(p.long) + '</p>' : '') +
       '<p class="detail__get"><strong>' + esc(ST.whatYouGet) + ':</strong> ' + esc(p.whatYouGet) + '</p>' +
@@ -1368,14 +1375,17 @@
     }
   }
 
-  /* --- book section price / availability placeholders --- */
+  /* --- book section price (same in every language, changes with format) --- */
+  function bookPrice(format) {
+    var list = C.book.pricesByFormat || {};
+    return isNum(list[format]) ? list[format] : null;
+  }
   function updateBookInfo() {
     var ed = qs('input[name="book-edition"]:checked'), fo = qs('input[name="book-format"]:checked');
     if (!ed || !fo) return;
-    var vars = { edition: ed.value, format: fo.value };
-    var pr = qs('#bookPrice'), av = qs('#bookAvail');
+    var vars = { edition: ed.value, format: fo.value, price: bookPrice(fo.value) };
+    var pr = qs('#bookPrice');
     if (pr) pr.textContent = fmt(C.book.priceTemplate, vars);
-    if (av) av.textContent = fmt(C.book.availabilityTemplate, vars);
   }
 
   /* --- status helper for Reserve buttons --- */
@@ -1454,7 +1464,8 @@
         for (var i = 0; i < products.length; i++) if (products[i].id === 'book') book = products[i];
         if (!book) break;
         var ed = qs('input[name="book-edition"]:checked'), fo = qs('input[name="book-format"]:checked');
-        addToCart(book, 1, { Edition: ed ? ed.value : C.book.editions[0], Format: fo ? fo.value : C.book.formats[0] });
+        var fmtV = fo ? fo.value : C.book.formats[0];
+        addToCart(Object.assign({}, book, { price: bookPrice(fmtV), priceLabel: null }), 1, { Edition: ed ? ed.value : C.book.editions[0], Format: fmtV });
         flashStatus(qs('#bookStatus'), C.book.reserveAdded);
         break;
       }
@@ -1462,9 +1473,11 @@
         idx = parseInt(t.getAttribute('data-bundle'), 10);
         var b = C.bundles.items[idx];
         if (!b) break;
+        var sel = qs('select[data-bundle-variant="' + idx + '"]');
+        var v = (b.variants && b.variants.length) ? b.variants[sel ? parseInt(sel.value, 10) || 0 : 0] : null;
         addToCart({
-          id: b.id, name: C.bundles.namePlaceholder, price: null, priceLabel: C.bundles.pricePlaceholder, kind: 'bundle'
-        }, 1, { Bundle: b.idea });
+          id: b.id, name: b.name, price: v ? v.price : null, kind: 'bundle'
+        }, 1, { Bundle: b.idea, Version: v ? v.label : '' });
         flashStatus(qs('#bundleStatus'), C.bundles.added);
         break;
       }

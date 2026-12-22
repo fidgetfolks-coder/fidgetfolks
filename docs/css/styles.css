@@ -254,7 +254,7 @@ html.modal-open, html.modal-open body, html.showcase-open, html.showcase-open bo
 .voice-card { background: var(--green); color: var(--cream); border-radius: var(--radius-l); padding: 26px 28px; }
 .voice-card:nth-child(2) { background: var(--red); }
 .voice-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
-.voice-card .placeholder-text { background: #FFF6D6; color: #3E2F00; border-color: #C89B3C; }
+.voice-card__text { margin: 0; line-height: 1.55; }
 .voice-card__note { font-size: .92rem; margin: 14px 0 0; color: #F3ECDA; line-height: 1.5; }
 
 /* ---------- 6. THE BOOK ---------- */
@@ -281,7 +281,7 @@ html.modal-open, html.modal-open body, html.showcase-open, html.showcase-open bo
 .book-buy .placeholder-text { margin: 0; }
 .peek { margin-top: 32px; background: rgba(245, 239, 224, .08); border: 2px dashed rgba(245, 239, 224, .45); border-radius: var(--radius-l); padding: clamp(20px, 3vw, 32px); }
 .peek__title { font-size: 1.4rem; color: var(--cream); margin-bottom: 10px; }
-.peek .placeholder-text { background: #FFF6D6; color: #3E2F00; }
+.peek__lead { color: #F3ECDA; margin: 0 0 4px; line-height: 1.5; }
 .peek__frames { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .peek__frame {
   aspect-ratio: 3 / 4; max-height: 250px; border-radius: var(--radius-s);
@@ -289,7 +289,7 @@ html.modal-open, html.modal-open body, html.showcase-open, html.showcase-open bo
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px;
 }
 .peek__frame > .icon { width: 40px; height: 40px; color: var(--cream); opacity: .8; }
-.peek__frame .ph-tag { text-align: center; }
+.peek__quote { font-size: 1.06rem; line-height: 1.45; font-weight: 600; color: var(--cream); text-align: center; }
 
 /* ---------- 7. THE SHOWCASE ---------- */
 .shop__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; margin-bottom: 26px; }
@@ -452,7 +452,10 @@ html[data-calm="true"] .showcase__viewport { cursor: auto; }
 .bundle-card::after { content: ""; position: absolute; right: -46px; top: -46px; width: 140px; height: 140px; border-radius: 50%; background: var(--glow); opacity: .2; }
 .bundle-card__icon { position: relative; z-index: 1; display: inline-flex; width: 56px; height: 56px; border-radius: 18px; align-items: center; justify-content: center; background: var(--glow); color: #14251D; }
 .bundle-card__icon .icon { width: 30px; height: 30px; }
-.bundle-card .placeholder-text, .bundle-card .price--tbc { margin: 0; position: relative; z-index: 1; }
+.bundle-card h3 { margin: 0; }
+.bundle-card__contents { margin: 0; line-height: 1.5; }
+.bundle-card .price { margin: 0; font-size: 1.15rem; }
+.bundle-card .select-field { width: 100%; }
 .bundle-card .btn { margin-top: auto; }
 .bundle-card > * { position: relative; z-index: 1; }
 .steps { list-style: none; margin: 8px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -686,6 +689,8 @@ html[data-calm="true"] .product-card { background: var(--white); box-shadow: non
 html[data-calm="true"] .book-card { border: 2px solid rgba(31, 77, 58, .25); }
 html[data-calm="true"] .peek { background: var(--white); border-color: rgba(31, 77, 58, .3); }
 html[data-calm="true"] .peek__title,
+html[data-calm="true"] .peek__lead,
+html[data-calm="true"] .peek__quote,
 html[data-calm="true"] .peek__frame > .icon { color: var(--green); }
 html[data-calm="true"] .peek__frame { background: var(--cream); border-color: rgba(31, 77, 58, .3); }
 html[data-calm="true"] .voice-card { background: var(--green); }

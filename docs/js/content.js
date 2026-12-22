@@ -162,17 +162,17 @@ window.FIDGETFOLKS = {
       { icon: "bulb", title: "More than ten businesses", text: "FidgetFolks is not his first business. He has started more than ten." },
       { icon: "heart", title: "FidgetFolks is the newest one", text: "A community for kids whose brains and hands do not like to sit still." }
     ],
-    // Stefano writes these two cards himself. Do not fill them in for him.
+    // Stefano wrote these two cards in his own words.
     voice: [
       {
         heading: "Why I started FidgetFolks",
-        text: "[Stefano: write this in your own words: why I started FidgetFolks]",
-        note: "Stefano's own words. A parent checks them before they go live."
+        text: "I started FidgetFolks because I honestly wanted to earn money. But as I got deeper into the business, I realised how important this could be for other kids and parents who are going through the same thing as me.",
+        note: "In Stefano's own words."
       },
       {
         heading: "My favourite fidget and why",
-        text: "[Stefano: my favourite fidget and why]",
-        note: "Stefano's own words. A parent checks them before they go live."
+        text: "I would say that the mesh squeeze tube is my favourite because it is easy to play around with and small and quiet. Nobody would come up to me asking me to try it, and no teachers would see it, so they would not take it away.",
+        note: "In Stefano's own words."
       }
     ]
   },
@@ -203,17 +203,18 @@ window.FIDGETFOLKS = {
     editions: ["English", "German", "French", "Italian"],
     formatLabel: "Format",
     formats: ["Printed", "PDF"],
-    priceTemplate: "[PLACEHOLDER: price for {edition}, {format}]",
-    availabilityTemplate: "[PLACEHOLDER: availability for {edition}, {format}]",
+    // The book costs the same in every language. Only the format changes the price.
+    pricesByFormat: { Printed: 5, PDF: 3 },
+    priceTemplate: "€{price}",
     reserveLabel: "Reserve this book",
     reserveAdded: "Added to My reserve list.",
     peek: {
-      title: "Peek inside",
-      text: "[PLACEHOLDER: 2–3 page photos or short quotes from inside the book. Stefano and a parent choose and approve them.]",
+      title: "Quotes from the book",
+      text: "Three short lines from inside Not Dumb, Just Different.",
       frames: [
-        "[PLACEHOLDER: peek page 1]",
-        "[PLACEHOLDER: peek page 2]",
-        "[PLACEHOLDER: peek page 3]"
+        "“For my mom, who fought for me every single year.”",
+        "“My brain just worked differently.”",
+        "“It's just steps to perfection.”"
       ]
     }
   },
@@ -272,8 +273,8 @@ window.FIDGETFOLKS = {
      Price rule: one price per item. The fidget toys (€2), pop keychains
      (€2) and mochi squishies (€1) use the prices from Stefano's market
      table. Sensory stones have no market price yet, so €2.50 is used
-     (the lowest of the suggested range). Book and bundles are
-     placeholders.
+     (the lowest of the suggested range). The book is €5 printed and
+     €3 as a PDF, in every language.
 
      availability: "In stock" | "Few left" | "Sold out"
      ------------------------------------------------------------------ */
@@ -348,20 +349,6 @@ window.FIDGETFOLKS = {
       photoAlt: "Placeholder illustration of a rainbow stretchy cord",
       photoNeeded: "Photo of the stretchy string on a plain table",
       glow: "#D94F70",
-      availability: "In stock"
-    },
-    {
-      id: "dino-slingshot",
-      category: "Fidget toy",
-      name: "Dino Slingshot",
-      price: 2,
-      short: "Put the soft blob in, pull back and let go. It flies across the table.",
-      long: "A little dino slingshot with a soft blob. Pull back, let go, and then go and find where it landed.",
-      whatYouGet: "1 dino slingshot with a soft blob. Colours may vary.",
-      photo: "assets/img/products/dino-slingshot.svg",
-      photoAlt: "Placeholder illustration of a green dino slingshot launching a soft blob",
-      photoNeeded: "Photo of the dino slingshot on a plain table",
-      glow: "#E08A2E",
       availability: "In stock"
     },
     {
@@ -489,7 +476,7 @@ window.FIDGETFOLKS = {
       category: "Book",
       name: "Not Dumb, Just Different",
       price: null,
-      priceLabel: "[PLACEHOLDER: book price]",
+      priceLabel: "€3 PDF · €5 printed",
       short: "A funny, honest guide to ADHD, dyslexia and dysgraphia, written by a kid who has been there.",
       long: "Big words explained simply. Inside: what RSD is, the fidgets Stefano uses, and tips for kids, parents and teachers. Designed to be easy to read for kids with dyslexia.",
       whatYouGet: "1 copy of Not Dumb, Just Different. Choose your edition and format.",
@@ -501,43 +488,65 @@ window.FIDGETFOLKS = {
       photoAlt: "Front cover of Not Dumb, Just Different by Stefano Coluccia",
       photoNeeded: null,
       glow: "#2F7D5B",
-      availability: "In stock"
+      availability: ""
     }
   ],
 
   /* ------------------------------------------------------------------
-     11. GIFT BUNDLES (all three are placeholders)
+     11. GIFT BUNDLES
+     ------------------------------------------------------------------
+     Each bundle has a name, what is inside, a price line and a list of
+     versions. The price of each version is the sum of the single prices.
      ------------------------------------------------------------------ */
   bundles: {
     eyebrow: "Gift bundles",
     title: "Bundles to make someone smile",
-    intro: "A bundle puts a few things together. These are ideas for now. The names, contents and prices are still placeholders.",
+    intro: "A bundle puts a few things together. Pick the version you like. The price is the same as buying the items on their own.",
     ideaLabel: "Idea {n}: {idea}",
-    askLabel: "Ask about this bundle",
+    askLabel: "Add this bundle",
+    variantLabel: "Pick your version",
     added: "Added to My reserve list. A grown-up will reply with the details.",
     items: [
       {
         id: "bundle-book-fidget",
         idea: "Book + fidget",
         icon: "book",
-        glow: "#3E8ED0"
+        glow: "#3E8ED0",
+        name: "Book + Fidget",
+        contents: "1 copy of Not Dumb, Just Different and 1 fidget toy from the shop. The book comes in English, German, French or Italian.",
+        priceLabel: "€7 with printed book · €5 with PDF",
+        variants: [
+          { label: "Printed book + 1 fidget", price: 7 },
+          { label: "PDF + 1 fidget", price: 5 }
+        ]
       },
       {
         id: "bundle-book-mochi",
         idea: "Book + mochi squishy",
         icon: "squishy",
-        glow: "#E8798E"
+        glow: "#E8798E",
+        name: "Book + Mochi Squishy",
+        contents: "1 copy of Not Dumb, Just Different and 1 mochi squishy, picked at random from my box. The book comes in English, German, French or Italian.",
+        priceLabel: "€6 with printed book · €4 with PDF",
+        variants: [
+          { label: "Printed book + 1 mochi squishy", price: 6 },
+          { label: "PDF + 1 mochi squishy", price: 4 }
+        ]
       },
       {
         id: "bundle-party-bag",
         idea: "Party bag set",
         icon: "gift",
-        glow: "#E0A021"
+        glow: "#E0A021",
+        name: "Party Bag",
+        contents: "Each bag has 1 fidget toy, 1 mochi squishy and 1 pop keychain. Pick 1 bag or a set of 5 bags for your party.",
+        priceLabel: "€5 for 1 bag · €25 for 5 bags",
+        variants: [
+          { label: "1 party bag", price: 5 },
+          { label: "5 party bags", price: 25 }
+        ]
       }
-    ],
-    namePlaceholder: "[PLACEHOLDER: bundle name]",
-    contentsTemplate: "[PLACEHOLDER: what is inside bundle {n} — you choose the items]",
-    pricePlaceholder: "[PLACEHOLDER: bundle price]"
+    ]
   },
 
   /* ------------------------------------------------------------------
