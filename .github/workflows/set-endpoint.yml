@@ -1,0 +1,30 @@
+name: set-endpoint
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update form endpoint
+        run: |
+          cat > /tmp/set.js <<'EOF'
+          const fs = require('fs');
+          const p = 'docs/js/content.js';
+          let s = fs.readFileSync(p, 'utf8');
+          const re = /formEndpoint: "\[PLACEHOLDER:[^\n]*",/;
+          if (!re.test(s)) { console.error('placeholder line not found'); process.exit(1); }
+          s = s.replace(re, 'formEndpoint: "https://formspree.io/f/xaejlyvg",');
+          fs.writeFileSync(p, s);
+          EOF
+          node /tmp/set.js
+          git diff --stat
+          git config user.name "fidgetfolks-coder"
+          git config user.email "fidgetfolks@gmail.com"
+          git add docs/js/content.js
+          git commit -m "Connect reserve form to Formspree"
+          git push
