@@ -670,7 +670,7 @@ window.FIDGETFOLKS = {
     // 1. Make a free form at formspree.io with the parent's email address.
     // 2. Copy the form link (it looks like https://formspree.io/f/abcdwxyz).
     // 3. Put it between the quotes below. The parent's email stays private.
-    formEndpoint: "[PLACEHOLDER: parent email address → make a free form at formspree.io and put the form link here]",
+    formEndpoint: "https://formspree.io/f/xaejlyvg",
     formSubject: "New reserve list from the FidgetFolks website"
   },
 
