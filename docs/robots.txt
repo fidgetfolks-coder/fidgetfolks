@@ -1,0 +1,7 @@
+# FidgetFolks by Stefano — robots.txt
+# Site address: https://fidgetfolks-coder.github.io/fidgetfolks
+# If you buy your own domain later, change the Sitemap line below.
+User-agent: *
+Allow: /
+
+Sitemap: https://fidgetfolks-coder.github.io/fidgetfolks/sitemap.xml
