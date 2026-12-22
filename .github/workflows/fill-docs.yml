@@ -1,0 +1,41 @@
+name: Put the site files in docs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the live site into docs
+        run: |
+          set -euo pipefail
+          SRC="https://fidgetfolks-j4yejr.freebuff.site"
+          OLD="https://fidgetfolks-j4yejr.freebuff.site"
+          NEW="https://fidgetfolks-coder.github.io/fidgetfolks"
+          FILES="index.html robots.txt sitemap.xml 404.html css/styles.css js/app.js js/content.js assets/favicon.svg assets/logo.svg assets/share.svg assets/share.png assets/apple-touch-icon.png assets/img/book-cover-placeholder.svg assets/img/stefano.svg"
+          for p in book dino-slingshot marble-net-ball mochi-squishy mystery-fidget pop-bracelet pop-keychain-heart pop-keychain-round pop-keychain-square sensory-stone snake-puzzle spinning-top stretchy-dino stretchy-string twisty-ruler; do
+            FILES="$FILES assets/img/products/$p.svg"
+          done
+          rm -rf docs
+          for f in $FILES; do
+            mkdir -p "docs/$(dirname "$f")"
+            curl -fsSL --retry 3 --retry-delay 2 "$SRC/$f" -o "docs/$f"
+          done
+          find docs -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.txt' -o -name '*.xml' \) -print0 | xargs -0 sed -i "s|$OLD|$NEW|g"
+          sed -i 's|href="/|href="/fidgetfolks/|g; s|src="/|src="/fidgetfolks/|g' docs/404.html
+          : > docs/.nojekyll
+          grep -q "$NEW" docs/index.html
+          grep -q "/fidgetfolks/assets/logo.svg" docs/404.html
+          find docs -type f | wc -l
+      - name: Save the files in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs
+          git commit -m "Add site files in docs for GitHub Pages"
+          git push
