@@ -1,0 +1,42 @@
+name: Sync shop and book updates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy updated files into docs
+        run: |
+          set -euo pipefail
+          base="https://fidgetfolks-j4yejr.freebuff.site"
+          files="js/content.js js/app.js css/styles.css sitemap.xml"
+          for f in $files; do
+            mkdir -p "docs/$(dirname "$f")"
+            curl -fsSL --retry 3 "$base/$f?v=$GITHUB_RUN_ID" -o "docs/$f"
+          done
+          rm -f docs/assets/img/products/dino-slingshot.svg
+          node -e "
+          const fs = require('fs');
+          const p = 'docs/js/content.js';
+          let s = fs.readFileSync(p, 'utf8');
+          s = s.split('https://fidgetfolks-j4yejr.freebuff.site').join('https://fidgetfolks-coder.github.io/fidgetfolks');
+          fs.writeFileSync(p, s);
+          "
+          grep -c 'dino-slingshot' docs/js/content.js && exit 1 || echo "dino-slingshot removed"
+          grep -c 'pricesByFormat' docs/js/content.js
+          grep -c 'data-bundle-variant' docs/js/app.js
+          git config user.name "fidgetfolks-coder"
+          git config user.email "fidgetfolks@gmail.com"
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Update bundles, book price, quotes and remove dino slingshot"
+            git push
+          fi
