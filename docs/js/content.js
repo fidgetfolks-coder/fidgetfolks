@@ -540,10 +540,10 @@ window.FIDGETFOLKS = {
         glow: "#E0A021",
         name: "Party Bag",
         contents: "Each bag has 1 fidget toy, 1 mochi squishy and 1 pop keychain. Pick 1 bag or a set of 5 bags for your party.",
-        priceLabel: "€5 for 1 bag · €25 for 5 bags",
+        priceLabel: "€4 for 1 bag · €20 for 5 bags",
         variants: [
-          { label: "1 party bag", price: 5 },
-          { label: "5 party bags", price: 25 }
+          { label: "1 party bag", price: 4 },
+          { label: "5 party bags", price: 20 }
         ]
       }
     ]
