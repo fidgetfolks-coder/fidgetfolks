@@ -1,9 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-
-<circle cx="300" cy="96" r="42" fill="none" stroke="#173A2C" stroke-width="18"/>
-<circle cx="300" cy="96" r="42" fill="none" stroke="#C9D2D8" stroke-width="9"/>
-<rect x="282" y="140" width="36" height="42" rx="14" fill="#C9D2D8" stroke="#173A2C" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/>
-<path d="M300 548 C 122 432 84 304 176 230 C 244 176 300 224 300 284 C 300 224 356 176 424 230 C 516 304 478 432 300 548 Z" fill="#F27A96" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="226" cy="312" r="27" fill="#FFC6D4" stroke="#173A2C" stroke-width="7"/><ellipse cx="217.9" cy="303.9" rx="9.180000000000001" ry="5.4" fill="#fff" opacity="0.55" transform="rotate(-25 217.9 303.9)"/><circle cx="300" cy="296" r="27" fill="#FFC6D4" stroke="#173A2C" stroke-width="7"/><ellipse cx="291.9" cy="287.9" rx="9.180000000000001" ry="5.4" fill="#fff" opacity="0.55" transform="rotate(-25 291.9 287.9)"/><circle cx="374" cy="312" r="27" fill="#FFC6D4" stroke="#173A2C" stroke-width="7"/><ellipse cx="365.9" cy="303.9" rx="9.180000000000001" ry="5.4" fill="#fff" opacity="0.55" transform="rotate(-25 365.9 303.9)"/><circle cx="264" cy="378" r="27" fill="#FFC6D4" stroke="#173A2C" stroke-width="7"/><ellipse cx="255.9" cy="369.9" rx="9.180000000000001" ry="5.4" fill="#fff" opacity="0.55" transform="rotate(-25 255.9 369.9)"/><circle cx="336" cy="378" r="27" fill="#FFC6D4" stroke="#173A2C" stroke-width="7"/><ellipse cx="327.9" cy="369.9" rx="9.180000000000001" ry="5.4" fill="#fff" opacity="0.55" transform="rotate(-25 327.9 369.9)"/><circle cx="300" cy="442" r="27" fill="#FFC6D4" stroke="#173A2C" stroke-width="7"/><ellipse cx="291.9" cy="433.9" rx="9.180000000000001" ry="5.4" fill="#fff" opacity="0.55" transform="rotate(-25 291.9 433.9)"/>
-<ellipse cx="190" cy="268" rx="34" ry="18" fill="#fff" opacity="0.4" transform="rotate(-36 190 268)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<defs>
+  <clipPath id="heartP"><path d="M300 516 C 170 430 138 350 138 300 C 138 240 184 208 236 208 C 268 208 290 228 300 252 C 310 228 332 208 364 208 C 416 208 462 240 462 300 C 462 350 430 430 300 516 Z"/></clipPath>
+</defs>
+<!-- plastic loop clip -->
+<path d="M262 196 C 242 144 250 92 300 92 C 350 92 358 144 338 196" fill="none" stroke="#173A2C" stroke-width="50" stroke-linecap="round"/>
+<path d="M262 196 C 242 144 250 92 300 92 C 350 92 358 144 338 196" fill="none" stroke="#F77FB0" stroke-width="30" stroke-linecap="round"/>
+<path d="M248 176 C 238 130 262 108 298 106" fill="none" stroke="#FFB7D2" stroke-width="8" stroke-linecap="round"/>
+<path d="M286 208 h 28" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+<!-- metal ring -->
+<circle cx="300" cy="224" r="15" fill="none" stroke="#173A2C" stroke-width="15"/>
+<circle cx="300" cy="224" r="15" fill="none" stroke="#C9D2D8" stroke-width="7"/>
+<!-- heart pop pendant -->
+<g transform="translate(0 22)">
+  <g clip-path="url(#heartP)">
+    <rect x="130" y="200" width="340" height="330" fill="#FFF0F6"/>
+    <path d="M130 386 C 220 350 380 428 470 374 L 470 560 L 130 560 Z" fill="#F77FB0"/>
+  </g>
+  <path d="M300 516 C 170 430 138 350 138 300 C 138 240 184 208 236 208 C 268 208 290 228 300 252 C 310 228 332 208 364 208 C 416 208 462 240 462 300 C 462 350 430 430 300 516 Z" fill="none" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="240" cy="336" r="42" fill="#FFFFFF" stroke="#173A2C" stroke-width="8"/>
+  <circle cx="360" cy="336" r="42" fill="#FFFFFF" stroke="#173A2C" stroke-width="8"/>
+  <circle cx="300" cy="444" r="58" fill="#FFB7D2" stroke="#173A2C" stroke-width="8"/>
+  <path d="M300 260 V 380 M300 380 L 256 390 M300 380 L 344 390" fill="none" stroke="#C93E75" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="194" cy="282" rx="26" ry="12" fill="#fff" opacity=".6" transform="rotate(-40 194 282)"/>
+  <ellipse cx="262" cy="412" rx="18" ry="8" fill="#fff" opacity=".35" transform="rotate(-24 262 412)"/>
+</g>
+<path d="M104 132 Q104 152 124 152 Q104 152 104 172 Q104 152 84 152 Q104 152 104 132Z" fill="#FFF8E7"/>
+<path d="M500 120 Q500 136 516 136 Q500 136 500 152 Q500 136 484 136 Q500 136 500 120Z" fill="#FFF8E7"/>
+<path d="M506 498 Q506 516 524 516 Q506 516 506 534 Q506 516 488 516 Q506 516 506 498Z" fill="#FFF8E7"/>
 </svg>

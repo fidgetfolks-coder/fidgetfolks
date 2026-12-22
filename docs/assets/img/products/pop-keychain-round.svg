@@ -1,9 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-
-<circle cx="300" cy="96" r="42" fill="none" stroke="#173A2C" stroke-width="18"/>
-<circle cx="300" cy="96" r="42" fill="none" stroke="#C9D2D8" stroke-width="9"/>
-<rect x="282" y="140" width="36" height="42" rx="14" fill="#C9D2D8" stroke="#173A2C" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/>
-<circle cx="300" cy="356" r="176" fill="#5FB3EC" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="218" cy="274" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="209" cy="265" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 209 265)"/><circle cx="218" cy="356" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="209" cy="347" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 209 347)"/><circle cx="218" cy="438" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="209" cy="429" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 209 429)"/><circle cx="300" cy="274" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="291" cy="265" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 291 265)"/><circle cx="300" cy="356" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="291" cy="347" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 291 347)"/><circle cx="300" cy="438" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="291" cy="429" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 291 429)"/><circle cx="382" cy="274" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="373" cy="265" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 373 265)"/><circle cx="382" cy="356" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="373" cy="347" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 373 347)"/><circle cx="382" cy="438" r="30" fill="#C4E6FB" stroke="#173A2C" stroke-width="7"/><ellipse cx="373" cy="429" rx="10.200000000000001" ry="6" fill="#fff" opacity="0.55" transform="rotate(-25 373 429)"/>
-<ellipse cx="206" cy="250" rx="40" ry="22" fill="#fff" opacity="0.35" transform="rotate(-32 206 250)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<defs>
+  <clipPath id="roundP"><circle cx="300" cy="388" r="148"/></clipPath>
+</defs>
+<!-- plastic loop clip -->
+<path d="M262 196 C 242 144 250 92 300 92 C 350 92 358 144 338 196" fill="none" stroke="#173A2C" stroke-width="50" stroke-linecap="round"/>
+<path d="M262 196 C 242 144 250 92 300 92 C 350 92 358 144 338 196" fill="none" stroke="#5DB8F7" stroke-width="30" stroke-linecap="round"/>
+<path d="M248 176 C 238 130 262 108 298 106" fill="none" stroke="#A6DBFF" stroke-width="8" stroke-linecap="round"/>
+<path d="M286 208 h 28" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+<!-- metal ring -->
+<circle cx="300" cy="224" r="15" fill="none" stroke="#173A2C" stroke-width="15"/>
+<circle cx="300" cy="224" r="15" fill="none" stroke="#C9D2D8" stroke-width="7"/>
+<!-- round pop pendant -->
+<g clip-path="url(#roundP)">
+  <rect x="152" y="240" width="296" height="296" fill="#EAF6FF"/>
+  <path d="M140 436 C 220 400 380 474 460 420 L 460 560 L 140 560 Z" fill="#5DB8F7"/>
+</g>
+<circle cx="300" cy="388" r="148" fill="none" stroke="#173A2C" stroke-width="10"/>
+<circle cx="238" cy="326" r="38" fill="#F4FBFF" stroke="#173A2C" stroke-width="8"/>
+<circle cx="362" cy="326" r="38" fill="#F4FBFF" stroke="#173A2C" stroke-width="8"/>
+<circle cx="300" cy="440" r="64" fill="#8FCDFA" stroke="#173A2C" stroke-width="8"/>
+<path d="M300 254 V 372 M300 372 L 250 360 M300 372 L 350 360" fill="none" stroke="#2B6FB8" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="212" cy="304" rx="34" ry="15" fill="#fff" opacity=".55" transform="rotate(-34 212 304)"/>
+<ellipse cx="256" cy="400" rx="20" ry="9" fill="#fff" opacity=".35" transform="rotate(-24 256 400)"/>
+<path d="M104 132 Q104 152 124 152 Q104 152 104 172 Q104 152 84 152 Q104 152 104 132Z" fill="#FFF8E7"/>
+<path d="M500 120 Q500 136 516 136 Q500 136 500 152 Q500 136 484 136 Q500 136 500 120Z" fill="#FFF8E7"/>
+<path d="M506 498 Q506 516 524 516 Q506 516 506 534 Q506 516 488 516 Q506 516 506 498Z" fill="#FFF8E7"/>
 </svg>

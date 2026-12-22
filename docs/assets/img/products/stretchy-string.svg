@@ -1,10 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<path d="M118 396 C 176 282 236 486 304 362 C 364 258 424 424 492 252" fill="none" stroke="#173A2C" stroke-width="72" stroke-linecap="round"/>
-<path d="M118 396 C 176 282 236 486 304 362 C 364 258 424 424 492 252" fill="none" stroke="#F27A96" stroke-width="50" stroke-linecap="round"/>
-<path d="M118 396 C 176 282 236 486 304 362 C 364 258 424 424 492 252" fill="none" stroke="#FFD3DD" stroke-width="13" stroke-dasharray="18 24" stroke-linecap="round"/>
-<circle cx="118" cy="396" r="48" fill="#D94F70" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="492" cy="252" r="48" fill="#D94F70" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="102" cy="378" rx="16" ry="9" fill="#fff" opacity="0.45" transform="rotate(-40 102 378)"/>
-<path d="M470 98 Q470 118 490 118 Q470 118 470 138 Q470 118 450 118 Q470 118 470 98Z" fill="#FFF8E7"/>
-<path d="M120 176 Q120 190 134 190 Q120 190 120 204 Q120 190 106 190 Q120 190 120 176Z" fill="#FFF8E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<defs>
+  <mask id="ropeMask">
+    <path d="M118 430 C 190 300 240 500 310 370 C 370 262 430 440 490 250" fill="none" stroke="#fff" stroke-width="84" stroke-linecap="round"/>
+  </mask>
+</defs>
+<!-- rainbow stretchy cord: twisted tube with rainbow stripes -->
+<path d="M118 430 C 190 300 240 500 310 370 C 370 262 430 440 490 250" fill="none" stroke="#173A2C" stroke-width="106" stroke-linecap="round"/>
+<g mask="url(#ropeMask)">
+  <g transform="rotate(-28 300 350)">
+    <rect x="20" y="-120" width="58" height="920" fill="#F05D8A"/>
+    <rect x="78" y="-120" width="58" height="920" fill="#F59B3C"/>
+    <rect x="136" y="-120" width="58" height="920" fill="#F6D24A"/>
+    <rect x="194" y="-120" width="58" height="920" fill="#6CC96B"/>
+    <rect x="252" y="-120" width="58" height="920" fill="#3FA9F5"/>
+    <rect x="310" y="-120" width="58" height="920" fill="#8E77D6"/>
+    <rect x="368" y="-120" width="58" height="920" fill="#F05D8A"/>
+    <rect x="426" y="-120" width="58" height="920" fill="#F59B3C"/>
+    <rect x="484" y="-120" width="58" height="920" fill="#F6D24A"/>
+    <rect x="542" y="-120" width="58" height="920" fill="#6CC96B"/>
+    <rect x="600" y="-120" width="58" height="920" fill="#3FA9F5"/>
+  </g>
+</g>
+<path d="M118 430 C 190 300 240 500 310 370 C 370 262 430 440 490 250" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".28" transform="translate(-8 -18)"/>
+<path d="M474 92 Q474 112 494 112 Q474 112 474 132 Q474 112 454 112 Q474 112 474 92Z" fill="#FFF8E7"/>
+<path d="M104 144 Q104 160 120 160 Q104 160 104 176 Q104 160 88 160 Q104 160 104 144Z" fill="#FFF8E7"/>
+<path d="M104 512 Q104 532 124 532 Q104 532 104 552 Q104 532 84 532 Q104 532 104 512Z" fill="#FFF8E7"/>
 </svg>

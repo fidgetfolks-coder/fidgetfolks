@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<path d="M122 452 C 204 452 190 322 292 322 C 392 322 360 200 452 196" fill="none" stroke="#173A2C" stroke-width="96" stroke-linecap="round"/>
-<path d="M122 452 C 204 452 190 322 292 322 C 392 322 360 200 452 196" fill="none" stroke="#2FA36B" stroke-width="74" stroke-linecap="round"/>
-<path d="M122 452 C 204 452 190 322 292 322 C 392 322 360 200 452 196" fill="none" stroke="#9BE7BF" stroke-width="14" stroke-dasharray="8 26" stroke-linecap="round"/>
-<circle cx="474" cy="178" r="58" fill="#46BE85" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="458" cy="162" r="11" fill="#173A2C"/>
-<circle cx="494" cy="166" r="11" fill="#173A2C"/>
-<path d="M462 200 Q476 214 492 200" fill="none" stroke="#173A2C" stroke-width="9" stroke-linecap="round"/>
-<path d="M530 170 L560 158 M534 176 L566 178" fill="none" stroke="#D94F70" stroke-width="10" stroke-linecap="round"/>
-<ellipse cx="430" cy="132" rx="26" ry="12" fill="#fff" opacity="0.4" transform="rotate(-20 430 132)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- snake puzzle: twisty chain of green and orange blocks -->
+<path d="M124 438 C 200 442 208 300 300 300 C 392 300 380 442 476 420" fill="none" stroke="#173A2C" stroke-width="92" stroke-linecap="round"/>
+<path d="M124 438 C 200 442 208 300 300 300 C 392 300 380 442 476 420" fill="none" stroke="#3FAE74" stroke-width="74" stroke-linecap="round"/>
+<path d="M124 438 C 200 442 208 300 300 300 C 392 300 380 442 476 420" fill="none" stroke="#F0803C" stroke-width="74" stroke-linecap="butt" stroke-dasharray="42 42"/>
+<g fill="#fff" opacity=".3">
+  <ellipse cx="160" cy="420" rx="8" ry="20" transform="rotate(-10 160 420)"/>
+  <ellipse cx="300" cy="280" rx="8" ry="20"/>
+  <ellipse cx="432" cy="420" rx="8" ry="20" transform="rotate(10 432 420)"/>
+</g>
+<path d="M488 84 Q488 106 510 106 Q488 106 488 128 Q488 106 466 106 Q488 106 488 84Z" fill="#FFF8E7"/>
+<path d="M108 132 Q108 148 124 148 Q108 148 108 164 Q108 148 92 148 Q108 148 108 132Z" fill="#FFF8E7"/>
+<path d="M116 212 Q116 230 134 230 Q116 230 116 248 Q116 230 98 230 Q116 230 116 212Z" fill="#FFF8E7"/>
 </svg>

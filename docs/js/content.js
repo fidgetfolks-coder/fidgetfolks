@@ -88,7 +88,6 @@ window.FIDGETFOLKS = {
     each: " each",
     placeholderTag: "Placeholder",
     photoTag: "[PLACEHOLDER: photo — {what}]",
-    bookCoverTag: "[PLACEHOLDER: book cover]",
     priceTbcShort: "[PLACEHOLDER: price]",
     // Words for screen readers in the show case
     productSpoken: "Product {n} of {total}: {name}, {price}",
@@ -185,9 +184,10 @@ window.FIDGETFOLKS = {
     eyebrow: "The Book",
     title: "Not Dumb, Just Different",
     byline: "Written by Stefano, age 12",
-    cover: "assets/img/book-cover-placeholder.svg",
-    coverAlt: "[PLACEHOLDER: book cover]",
-    coverNeeded: "Book cover. Send it with no photo of Stefano on it. If the cover has his photo, we will use a cropped version.",
+    cover: "assets/img/book-front-cover.svg",
+    coverAlt: "Front cover of Not Dumb, Just Different",
+    backCover: "assets/img/book-back-cover.svg",
+    backCoverAlt: "Back cover of Not Dumb, Just Different",
     intro: "A funny, honest guide to ADHD, dyslexia and dysgraphia, written by a kid who has been there.",
     points: [
       "Big words explained simply.",
@@ -289,7 +289,7 @@ window.FIDGETFOLKS = {
       long: "Hold the middle, twist, and let go. Watch it spin and wobble. Then try it on a different table and see what happens.",
       whatYouGet: "1 spinning top from the mixed fidget box.",
       photo: "assets/img/products/spinning-top.svg",
-      photoAlt: "Placeholder illustration of a spinning top",
+      photoAlt: "Placeholder illustration of a mechanical gyro fidget with six blue arms",
       photoNeeded: "Photo of the spinning top on a plain table",
       glow: "#D9941E",
       availability: "In stock"
@@ -303,7 +303,7 @@ window.FIDGETFOLKS = {
       long: "It bends in lots of places, so you can make letters, numbers and shapes. When you are done, flatten it out again.",
       whatYouGet: "1 twisty ruler from the mixed fidget box.",
       photo: "assets/img/products/twisty-ruler.svg",
-      photoAlt: "Placeholder illustration of a twisty ruler",
+      photoAlt: "Placeholder illustration of a blue and white folding magic ruler",
       photoNeeded: "Photo of the twisty ruler on a plain table",
       glow: "#3E8ED0",
       availability: "In stock"
@@ -317,7 +317,7 @@ window.FIDGETFOLKS = {
       long: "A long snake made of small blocks. Twist them round one by one. There are lots of shapes to find.",
       whatYouGet: "1 snake puzzle from the mixed fidget box.",
       photo: "assets/img/products/snake-puzzle.svg",
-      photoAlt: "Placeholder illustration of a snake puzzle",
+      photoAlt: "Placeholder illustration of a green and orange snake puzzle",
       photoNeeded: "Photo of the snake puzzle on a plain table",
       glow: "#2FA36B",
       availability: "In stock"
@@ -331,7 +331,7 @@ window.FIDGETFOLKS = {
       long: "There is a little dino in the middle. Pull it, wiggle it, and let it spring back into shape.",
       whatYouGet: "1 stretchy dino cord from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/stretchy-dino.svg",
-      photoAlt: "Placeholder illustration of a stretchy dino cord",
+      photoAlt: "Placeholder illustration of a green stretchy dino with a long tail",
       photoNeeded: "Photo of the stretchy dino cord on a plain table",
       glow: "#7CB342",
       availability: "In stock"
@@ -341,11 +341,11 @@ window.FIDGETFOLKS = {
       category: "Fidget toy",
       name: "Stretchy String",
       price: 2,
-      short: "Wiggly, bendy and soft. Wrap it round your fingers, pull it long, then let it go.",
-      long: "A soft stretchy string with a knob on each end. Pull it, twist it and squish it.",
-      whatYouGet: "1 stretchy string from the mixed fidget box. Colours may vary.",
+      short: "Wiggly, bendy and soft. Wrap the rainbow cord round your fingers, pull it long, then let it go.",
+      long: "A soft rainbow cord. Twist it, pull it and see how long it gets. Then let it spring back.",
+      whatYouGet: "1 rainbow stretchy cord from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/stretchy-string.svg",
-      photoAlt: "Placeholder illustration of a stretchy string",
+      photoAlt: "Placeholder illustration of a rainbow stretchy cord",
       photoNeeded: "Photo of the stretchy string on a plain table",
       glow: "#D94F70",
       availability: "In stock"
@@ -359,7 +359,7 @@ window.FIDGETFOLKS = {
       long: "A little dino slingshot with a soft blob. Pull back, let go, and then go and find where it landed.",
       whatYouGet: "1 dino slingshot with a soft blob. Colours may vary.",
       photo: "assets/img/products/dino-slingshot.svg",
-      photoAlt: "Placeholder illustration of a dino slingshot with a soft blob",
+      photoAlt: "Placeholder illustration of a green dino slingshot launching a soft blob",
       photoNeeded: "Photo of the dino slingshot on a plain table",
       glow: "#E08A2E",
       availability: "In stock"
@@ -373,7 +373,7 @@ window.FIDGETFOLKS = {
       long: "It goes on like a watch and comes off in a second. Press every bubble, then turn it over and start again.",
       whatYouGet: "1 pop bracelet from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/pop-bracelet.svg",
-      photoAlt: "Placeholder illustration of a pop bracelet",
+      photoAlt: "Placeholder illustration of a rainbow pop bracelet",
       photoNeeded: "Photo of the pop bracelet on a plain table",
       glow: "#8E5BD0",
       availability: "In stock"
@@ -381,14 +381,14 @@ window.FIDGETFOLKS = {
     {
       id: "marble-net-ball",
       category: "Fidget toy",
-      name: "Marble Net Ball",
+      name: "Mesh Squeeze Tube",
       price: 2,
-      short: "Squeeze it and the net stretches. Let go and it pops back into shape.",
-      long: "A soft ball inside a stretchy net. Squish it, roll it between your hands, and watch it bounce back.",
-      whatYouGet: "1 marble net ball from the mixed fidget box. Colours may vary.",
+      short: "Squish it flat, then let it spring back. It is a stretchy tube inside a colourful net.",
+      long: "A stretchy tube inside a colourful net. Squeeze it, twist it, roll it between your hands, and watch it bounce back into shape.",
+      whatYouGet: "1 mesh squeeze tube from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/marble-net-ball.svg",
-      photoAlt: "Placeholder illustration of a marble net ball",
-      photoNeeded: "Photo of the marble net ball on a plain table",
+      photoAlt: "Placeholder illustration of a rainbow mesh squeeze tube",
+      photoNeeded: "Photo of the mesh squeeze tube on a plain table",
       glow: "#2BA6A0",
       availability: "In stock"
     },
@@ -401,7 +401,7 @@ window.FIDGETFOLKS = {
       long: "The rest of my big fidget box has stretchy figures, monster mochis, sensory rings, sticky balls and mini finger skateboards. Pick this card and we pick one for you.",
       whatYouGet: "1 fidget picked at random: a stretchy figure, a monster mochi, a sensory ring, a sticky ball or a mini finger skateboard.",
       photo: "assets/img/products/mystery-fidget.svg",
-      photoAlt: "Placeholder illustration of a surprise gift bag",
+      photoAlt: "Placeholder illustration of a surprise bag with a monster mochi and a spiky ball",
       photoNeeded: "Photo of a few fidgets from the mixed box on a plain table",
       glow: "#C2703D",
       availability: "In stock"
@@ -417,7 +417,7 @@ window.FIDGETFOLKS = {
       long: "My box has lots of different mochi designs: animals, fruit and other cute shapes. Each one is about 3–5 cm, so it fits in a pencil case.",
       whatYouGet: "1 mochi squishy, picked at random from my box. About 3–5 cm.",
       photo: "assets/img/products/mochi-squishy.svg",
-      photoAlt: "Placeholder illustration of a mochi squishy bunny",
+      photoAlt: "Placeholder illustration of a mochi squishy whale and duck",
       photoNeeded: "Photo of a mochi squishy on a plain table",
       glow: "#E8798E",
       availability: "In stock"
@@ -433,7 +433,7 @@ window.FIDGETFOLKS = {
       long: "Round, soft and full of bubbles. Hook the clip on your school bag, your keys or your coat, and pop it wherever you go.",
       whatYouGet: "1 round pop keychain on a clip. About 4 cm wide. Colour picked at random.",
       photo: "assets/img/products/pop-keychain-round.svg",
-      photoAlt: "Placeholder illustration of a round pop keychain",
+      photoAlt: "Placeholder illustration of a round blue pop keychain with three bubbles",
       photoNeeded: "Photo of the round pop keychain on a plain table",
       glow: "#3F9BD9",
       availability: "In stock"
@@ -447,7 +447,7 @@ window.FIDGETFOLKS = {
       long: "A soft heart with a clip on top. Pop it on the bus, on the sofa, or wherever you are.",
       whatYouGet: "1 heart pop keychain on a clip. About 4 cm wide. Colour picked at random.",
       photo: "assets/img/products/pop-keychain-heart.svg",
-      photoAlt: "Placeholder illustration of a heart pop keychain",
+      photoAlt: "Placeholder illustration of a pink heart pop keychain with three bubbles",
       photoNeeded: "Photo of the heart pop keychain on a plain table",
       glow: "#E0517A",
       availability: "In stock"
@@ -461,7 +461,7 @@ window.FIDGETFOLKS = {
       long: "A little square of bubbles with a clip on top. It fits in your pocket and on your bag.",
       whatYouGet: "1 square pop keychain on a clip. About 4 cm wide. Colour picked at random.",
       photo: "assets/img/products/pop-keychain-square.svg",
-      photoAlt: "Placeholder illustration of a square pop keychain",
+      photoAlt: "Placeholder illustration of a purple square pop keychain with four bubbles",
       photoNeeded: "Photo of the square pop keychain on a plain table",
       glow: "#7C6CE0",
       availability: "In stock"
@@ -475,9 +475,9 @@ window.FIDGETFOLKS = {
       price: 2.5,
       short: "Smooth, cool, fits in your palm. Rub it, roll it, keep it in your pocket.",
       long: "A soft, smooth stone that fits in your palm. Hold it, roll it between your hands, or keep it in your pocket.",
-      whatYouGet: "1 sensory stone. The pack has 12 stones. [PLACEHOLDER: stone colours and sizes — to add from your photos]",
+      whatYouGet: "1 sensory stone, picked at random from the pack of 12 silicone stones. 6 colours: purple, yellow, green, red, blue and orange. [PLACEHOLDER: stone size]",
       photo: "assets/img/products/sensory-stone.svg",
-      photoAlt: "Placeholder illustration of a smooth sensory stone",
+      photoAlt: "Placeholder illustration of three silicone sensory stones",
       photoNeeded: "Photo of the sensory stones on a plain table",
       glow: "#39A0A8",
       availability: "In stock"
@@ -497,9 +497,9 @@ window.FIDGETFOLKS = {
         { key: "edition", label: "Edition", choices: ["English", "German", "French", "Italian"] },
         { key: "format", label: "Format", choices: ["Printed", "PDF"] }
       ],
-      photo: "assets/img/products/book.svg",
-      photoAlt: "Placeholder illustration of the book Not Dumb, Just Different",
-      photoNeeded: "Book cover",
+      photo: "assets/img/book-front-cover.svg",
+      photoAlt: "Front cover of Not Dumb, Just Different by Stefano Coluccia",
+      photoNeeded: null,
       glow: "#2F7D5B",
       availability: "In stock"
     }

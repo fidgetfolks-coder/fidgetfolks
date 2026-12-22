@@ -1,10 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<rect x="154" y="236" width="292" height="262" rx="40" fill="#F2C078" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="128" y="176" width="344" height="84" rx="30" fill="#E2A24F" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="280" y="176" width="40" height="322" fill="#A8412F" stroke="#173A2C" stroke-width="8"/>
-<path d="M300 176 C 236 96 168 132 206 176 Z M300 176 C 364 96 432 132 394 176 Z" fill="#D94F70" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="300" cy="178" r="26" fill="#F27A96" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M116 98 Q116 120 138 120 Q116 120 116 142 Q116 120 94 120 Q116 120 116 98Z" fill="#E0A021"/>
-<path d="M486 114 Q486 140 512 140 Q486 140 486 166 Q486 140 460 140 Q486 140 486 114Z" fill="#FFF3D6"/>
-<path d="M470 454 Q470 470 486 470 Q470 470 470 486 Q470 470 454 470 Q470 470 470 454Z" fill="#FFF3D6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- mystery fidget: surprise bag with a monster mochi and a spiky ball peeking out -->
+<path d="M236 286 C 236 190 364 190 364 286" fill="none" stroke="#173A2C" stroke-width="42" stroke-linecap="round"/>
+<path d="M236 286 C 236 190 364 190 364 286" fill="none" stroke="#E2A24F" stroke-width="22" stroke-linecap="round"/>
+<!-- yellow spiky ball -->
+<path d="M451 267 L 418 284 L 392 310 L 366 284 L 333 267 L 350 234 L 356 198 L 392 204 L 428 198 L 434 234 Z" fill="#F6D24A" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+<ellipse cx="378" cy="226" rx="14" ry="7" fill="#fff" opacity=".45" transform="rotate(-30 378 226)"/>
+<!-- purple monster mochi -->
+<path d="M182 330 C 172 250 202 200 248 200 C 294 200 318 250 308 330 Z" fill="#A98BE8" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+<circle cx="226" cy="252" r="16" fill="#fff" stroke="#173A2C" stroke-width="7"/>
+<circle cx="276" cy="250" r="16" fill="#fff" stroke="#173A2C" stroke-width="7"/>
+<circle cx="229" cy="254" r="7" fill="#173A2C"/>
+<circle cx="273" cy="252" r="7" fill="#173A2C"/>
+<path d="M238 286 Q 252 298 266 286" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="200" cy="280" rx="13" ry="8" fill="#F19AA8" opacity=".65"/>
+<ellipse cx="298" cy="274" rx="13" ry="8" fill="#F19AA8" opacity=".65"/>
+<!-- bag -->
+<rect x="170" y="316" width="260" height="214" rx="28" fill="#F2C078" stroke="#173A2C" stroke-width="10"/>
+<rect x="156" y="268" width="288" height="66" rx="22" fill="#E2A24F" stroke="#173A2C" stroke-width="10"/>
+<path d="M186 360 V 494 M414 360 V 494" fill="none" stroke="#C98A3A" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 16"/>
+<circle cx="300" cy="420" r="46" fill="#FFF3D6" stroke="#173A2C" stroke-width="9"/>
+<text x="300" y="442" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="900" fill="#173A2C">?</text>
+<path d="M496 96 Q496 116 516 116 Q496 116 496 136 Q496 116 476 116 Q496 116 496 96Z" fill="#FFF8E7"/>
+<path d="M88 146 Q88 162 104 162 Q88 162 88 178 Q88 162 72 162 Q88 162 88 146Z" fill="#FFF8E7"/>
+<path d="M488 508 Q488 526 506 526 Q488 526 488 544 Q488 526 470 526 Q488 526 488 508Z" fill="#FFF8E7"/>
 </svg>

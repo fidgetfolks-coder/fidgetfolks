@@ -1,13 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<g transform="rotate(-8 236 166)"><ellipse cx="236" cy="166" rx="40" ry="86" fill="#FFC2CF" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="236" cy="172" rx="18" ry="54" fill="#FF9DB4"/></g>
-<g transform="rotate(8 364 166)"><ellipse cx="364" cy="166" rx="40" ry="86" fill="#FFC2CF" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="364" cy="172" rx="18" ry="54" fill="#FF9DB4"/></g>
-<path d="M300 204 C 426 204 512 296 490 398 C 470 478 376 508 300 508 C 224 508 130 478 110 398 C 88 296 174 204 300 204 Z" fill="#FFB3C4" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="252" cy="344" r="15" fill="#173A2C"/>
-<circle cx="348" cy="344" r="15" fill="#173A2C"/>
-<ellipse cx="212" cy="384" rx="28" ry="17" fill="#F27A96" opacity=".7"/>
-<ellipse cx="388" cy="384" rx="28" ry="17" fill="#F27A96" opacity=".7"/>
-<path d="M280 382 Q300 402 320 382" fill="none" stroke="#173A2C" stroke-width="10" stroke-linecap="round"/>
-<ellipse cx="238" cy="268" rx="46" ry="24" fill="#fff" opacity="0.45" transform="rotate(-24 238 268)"/>
-<path d="M486 130 Q486 150 506 150 Q486 150 486 170 Q486 150 466 150 Q486 150 486 130Z" fill="#FFF8E7"/>
-<path d="M116 186 Q116 200 130 200 Q116 200 116 214 Q116 200 102 200 Q116 200 116 186Z" fill="#FFF8E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- Back: yellow mochi duck -->
+<g>
+  <path d="M86 360 C 58 346 44 360 50 380 C 56 398 78 404 98 394 Z" fill="#F6CF48" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M78 404 C 78 352 122 322 168 322 C 214 322 240 354 240 396 C 240 436 210 456 164 456 C 118 456 78 438 78 404 Z" fill="#F6CF48" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M120 398 C 148 382 194 384 218 404" fill="none" stroke="#D8A62C" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="158" cy="292" r="64" fill="#F6CF48" stroke="#173A2C" stroke-width="10"/>
+  <path d="M106 288 C 78 282 66 294 70 308 C 74 322 94 326 114 318 Z" fill="#F08A2E" stroke="#173A2C" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="142" cy="276" r="9" fill="#173A2C"/>
+  <circle cx="139" cy="273" r="3" fill="#fff"/>
+  <ellipse cx="190" cy="314" rx="14" ry="9" fill="#F19AA8" opacity=".75"/>
+</g>
+<!-- Front: blue mochi whale -->
+<g>
+  <path d="M446 404 C 474 388 492 356 488 312 C 514 326 544 322 560 298 C 556 348 532 386 496 406 C 480 414 462 418 444 418 Z" fill="#3D8BE0" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M176 470 C 166 398 226 332 312 332 C 398 332 452 386 456 446 C 458 488 424 510 366 510 L 246 510 C 204 510 180 496 176 470 Z" fill="#3D8BE0" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M186 484 C 232 448 340 448 418 484 C 392 504 330 512 270 510 C 226 509 198 502 186 484 Z" fill="#F4F8FF" stroke="#173A2C" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M252 476 C 248 488 248 498 252 506 M292 476 C 288 488 288 498 292 508 M332 478 C 328 488 328 498 332 506" fill="none" stroke="#9CB6D6" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="252" cy="400" r="13" fill="#173A2C"/><circle cx="326" cy="392" r="13" fill="#173A2C"/>
+  <circle cx="247" cy="396" r="4" fill="#fff"/><circle cx="321" cy="388" r="4" fill="#fff"/>
+  <path d="M282 414 Q 296 427 310 414" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="222" cy="428" rx="18" ry="10" fill="#F78FB3" opacity=".75"/>
+  <ellipse cx="352" cy="420" rx="18" ry="10" fill="#F78FB3" opacity=".75"/>
+  <path d="M306 318 C 294 300 294 268 306 268 C 318 268 318 300 306 318 Z" fill="#BFE3FC" stroke="#173A2C" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="278" cy="322" r="11" fill="#BFE3FC" stroke="#173A2C" stroke-width="6"/>
+  <circle cx="334" cy="318" r="11" fill="#BFE3FC" stroke="#173A2C" stroke-width="6"/>
+  <ellipse cx="232" cy="364" rx="38" ry="15" fill="#fff" opacity=".3" transform="rotate(-26 232 364)"/>
+</g>
+<path d="M520 96 Q520 116 540 116 Q520 116 520 136 Q520 116 500 116 Q520 116 520 96Z" fill="#FFF8E7"/>
+<path d="M84 168 Q84 184 100 184 Q84 184 84 200 Q84 184 68 184 Q84 184 84 168Z" fill="#FFF8E7"/>
+<path d="M534 504 Q534 522 552 522 Q534 522 534 540 Q534 522 516 522 Q534 522 534 504Z" fill="#FFF8E7"/>
 </svg>

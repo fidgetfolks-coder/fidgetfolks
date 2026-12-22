@@ -279,11 +279,14 @@
           '<p class="section__lead">' + esc(C.book.byline) + '</p>' +
           '<div class="book-card">' +
             '<div class="book-card__cover">' +
-              '<figure class="cover">' +
-                '<img src="' + esc(C.book.cover) + '" alt="' + esc(C.book.coverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
-                '<figcaption class="ph-tag">' + esc(C.ui.bookCoverTag) + '</figcaption>' +
-              '</figure>' +
-              '<p class="ph-note">[PLACEHOLDER: ' + esc(C.book.coverNeeded) + ']</p>' +
+              '<div class="covers">' +
+                '<figure class="cover cover--front">' +
+                  '<img src="' + esc(C.book.cover) + '" alt="' + esc(C.book.coverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
+                '</figure>' +
+                '<figure class="cover cover--back">' +
+                  '<img src="' + esc(C.book.backCover) + '" alt="' + esc(C.book.backCoverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
+                '</figure>' +
+              '</div>' +
             '</div>' +
             '<div class="book-card__body">' +
               '<p class="book-intro">' + esc(C.book.intro) + '</p>' +

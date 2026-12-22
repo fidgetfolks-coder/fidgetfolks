@@ -1,11 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<path d="M300 486 L300 336 L206 196 M300 336 L394 196" fill="none" stroke="#173A2C" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M300 486 L300 336 L206 196 M300 336 L394 196" fill="none" stroke="#E08A2E" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M210 204 Q300 300 390 204" fill="none" stroke="#173A2C" stroke-width="20" stroke-linecap="round"/>
-<path d="M210 204 Q300 300 390 204" fill="none" stroke="#D94F70" stroke-width="10" stroke-linecap="round"/>
-<circle cx="300" cy="282" r="54" fill="#FFF1D6" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="300" cy="282" r="22" fill="#A8412F"/>
-<ellipse cx="282" cy="318" rx="20" ry="10" fill="#fff" opacity="0.5" transform="rotate(-20 282 318)"/>
-<path d="M430 110 Q430 130 450 130 Q430 130 430 150 Q430 130 410 130 Q430 130 430 110Z" fill="#FFF8E7"/>
-<path d="M168 114 Q168 128 182 128 Q168 128 168 142 Q168 128 154 128 Q168 128 168 114Z" fill="#FFF8E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- dino slingshot: green stretchy dino that launches a soft blob -->
+<path d="M116 452 C 84 446 66 464 76 484 C 84 498 106 500 118 488" fill="none" stroke="#173A2C" stroke-width="46" stroke-linecap="round"/>
+<path d="M116 452 C 84 446 66 464 76 484 C 84 498 106 500 118 488" fill="none" stroke="#8FD16A" stroke-width="26" stroke-linecap="round"/>
+<path d="M236 348 C 320 326 390 350 470 330" fill="none" stroke="#173A2C" stroke-width="56" stroke-linecap="round"/>
+<path d="M236 348 C 320 326 390 350 470 330" fill="none" stroke="#8FD16A" stroke-width="36" stroke-linecap="round"/>
+<path d="M112 470 C 112 410 150 372 202 372 C 254 372 286 408 286 456 C 286 496 258 514 206 514 C 150 514 112 502 112 470 Z" fill="#8FD16A" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+<rect x="142" y="494" width="50" height="34" rx="15" fill="#8FD16A" stroke="#173A2C" stroke-width="10"/>
+<rect x="212" y="496" width="50" height="34" rx="15" fill="#8FD16A" stroke="#173A2C" stroke-width="10"/>
+<circle cx="206" cy="316" r="62" fill="#8FD16A" stroke="#173A2C" stroke-width="10"/>
+<circle cx="186" cy="300" r="9" fill="#173A2C"/><circle cx="183" cy="297" r="3" fill="#fff"/>
+<path d="M176 340 Q 200 360 228 336" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="238" cy="320" rx="12" ry="8" fill="#F19AA8" opacity=".7"/>
+<ellipse cx="164" cy="412" rx="30" ry="12" fill="#fff" opacity=".3" transform="rotate(-30 164 412)"/>
+<!-- cup and soft blob -->
+<circle cx="504" cy="284" r="32" fill="#E0517A" stroke="#173A2C" stroke-width="10"/>
+<ellipse cx="494" cy="274" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-24 494 274)"/>
+<path d="M448 296 C 462 364 546 364 560 296 Z" fill="#F6C948" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+<path d="M448 296 H 560" fill="none" stroke="#173A2C" stroke-width="10" stroke-linecap="round"/>
+<path d="M492 216 l 18 -24 M524 224 l 18 -24" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+<path d="M474 92 Q474 112 494 112 Q474 112 474 132 Q474 112 454 112 Q474 112 474 92Z" fill="#FFF8E7"/>
+<path d="M84 140 Q84 156 100 156 Q84 156 84 172 Q84 156 68 156 Q84 156 84 140Z" fill="#FFF8E7"/>
+<path d="M100 518 Q100 536 118 536 Q100 536 100 554 Q100 536 82 536 Q100 536 100 518Z" fill="#FFF8E7"/>
 </svg>

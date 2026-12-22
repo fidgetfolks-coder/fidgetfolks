@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<path d="M108 432 L158 178 L248 424 L318 168 L418 412 L500 188" fill="none" stroke="#173A2C" stroke-width="78" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M108 432 L158 178 L248 424 L318 168 L418 412 L500 188" fill="none" stroke="#3E8ED0" stroke-width="56" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M108 432 L158 178 L248 424 L318 168 L418 412 L500 188" fill="none" stroke="#CFE8FA" stroke-width="14" stroke-dasharray="4 28" stroke-linecap="round"/>
-<path d="M486 76 Q486 98 508 98 Q486 98 486 120 Q486 98 464 98 Q486 98 486 76Z" fill="#FFF8E7"/>
-<path d="M104 124 Q104 140 120 140 Q104 140 104 156 Q104 140 88 140 Q104 140 104 124Z" fill="#FFF8E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- magic ruler: foldable block puzzle in blue and white -->
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M132 402 L 196 206 L 296 392 L 372 196 L 462 392 L 510 228" stroke="#173A2C" stroke-width="96"/>
+  <path d="M132 402 L 196 206 L 296 392 L 372 196 L 462 392 L 510 228" stroke="#3E8ED0" stroke-width="76"/>
+</g>
+<path d="M132 402 L 196 206 L 296 392 L 372 196 L 462 392 L 510 228" fill="none" stroke="#EAF5FC" stroke-width="76" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="44 44"/>
+<g fill="none" stroke="#173A2C" stroke-width="6" opacity=".35">
+  <path d="M158 332 l 70 -14 M244 322 l 54 60 M330 300 l 44 -58 M418 330 l 26 40"/>
+</g>
+<path d="M486 72 Q486 96 510 96 Q486 96 486 120 Q486 96 462 96 Q486 96 486 72Z" fill="#FFF8E7"/>
+<path d="M92 118 Q92 134 108 134 Q92 134 92 150 Q92 134 76 134 Q92 134 92 118Z" fill="#FFF8E7"/>
+<path d="M100 508 Q100 528 120 528 Q100 528 100 548 Q100 528 80 528 Q100 528 100 508Z" fill="#FFF8E7"/>
 </svg>

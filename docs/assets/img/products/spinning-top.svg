@@ -1,12 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<g stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
-  <rect x="272" y="64" width="56" height="92" rx="24" fill="#F8C552"/>
-  <path d="M300 138 C 196 168 158 250 174 322 C 190 392 250 432 300 506 C 350 432 410 392 426 322 C 442 250 404 168 300 138 Z" fill="#E0A021"/>
-  <path d="M190 304 C 238 334 362 334 410 304" fill="none" stroke="#FFF3D6" stroke-width="24"/>
-  <path d="M226 386 C 262 406 338 406 374 386" fill="none" stroke="#FFF3D6" stroke-width="16" opacity=".85"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- mechanical gyro: six fold-out arms round a black gear hub -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#173A2C" stroke-width="52">
+    <path d="M380 346 L 501 416"/><path d="M300 392 L 300 532"/><path d="M220 346 L 99 416"/>
+    <path d="M220 254 L 99 184"/><path d="M300 208 L 300 68"/><path d="M380 254 L 501 184"/>
+  </g>
+  <g stroke="#3F8FE0" stroke-width="30">
+    <path d="M380 346 L 501 416"/><path d="M300 392 L 300 532"/><path d="M220 346 L 99 416"/>
+    <path d="M220 254 L 99 184"/><path d="M300 208 L 300 68"/><path d="M380 254 L 501 184"/>
+  </g>
+  <g stroke="#A9B7C4" stroke-width="10" opacity=".85">
+    <path d="M424 372 L 452 388"/><path d="M300 430 V 470"/><path d="M176 372 L 148 388"/>
+    <path d="M176 228 L 148 212"/><path d="M300 170 V 130"/><path d="M424 228 L 452 212"/>
+  </g>
 </g>
-<ellipse cx="252" cy="232" rx="22" ry="54" fill="#fff" opacity="0.35" transform="rotate(-22 252 232)"/>
-<path d="M118 180 C 92 220 88 260 98 300" fill="none" stroke="#173A2C" stroke-width="12" stroke-linecap="round" opacity=".55"/>
-<path d="M482 180 C 508 220 512 260 502 300" fill="none" stroke="#173A2C" stroke-width="12" stroke-linecap="round" opacity=".55"/>
-<path d="M474 100 Q474 120 494 120 Q474 120 474 140 Q474 120 454 120 Q474 120 474 100Z" fill="#FFF8E7"/>
+<!-- black ball tips -->
+<g fill="#22303A" stroke="#173A2C" stroke-width="10">
+  <circle cx="522" cy="428" r="28"/><circle cx="300" cy="556" r="28"/><circle cx="78" cy="428" r="28"/>
+  <circle cx="78" cy="172" r="28"/><circle cx="300" cy="46" r="28"/><circle cx="522" cy="172" r="28"/>
+</g>
+<g fill="#fff" opacity=".35">
+  <circle cx="512" cy="418" r="7"/><circle cx="290" cy="546" r="7"/><circle cx="68" cy="418" r="7"/>
+  <circle cx="68" cy="162" r="7"/><circle cx="290" cy="36" r="7"/><circle cx="512" cy="162" r="7"/>
+</g>
+<!-- grey middle joints -->
+<g fill="#B4BEC6" stroke="#173A2C" stroke-width="8">
+  <circle cx="435" cy="378" r="21"/><circle cx="300" cy="456" r="21"/><circle cx="165" cy="378" r="21"/>
+  <circle cx="165" cy="222" r="21"/><circle cx="300" cy="144" r="21"/><circle cx="435" cy="222" r="21"/>
+</g>
+<!-- gear hub -->
+<circle cx="300" cy="300" r="120" fill="#22303A" stroke="#173A2C" stroke-width="10"/>
+<g fill="#F2C94C">
+  <circle cx="400" cy="300" r="7"/><circle cx="371" cy="371" r="7"/><circle cx="300" cy="400" r="7"/><circle cx="229" cy="371" r="7"/>
+  <circle cx="200" cy="300" r="7"/><circle cx="229" cy="229" r="7"/><circle cx="300" cy="200" r="7"/><circle cx="371" cy="229" r="7"/>
+</g>
+<circle cx="300" cy="300" r="78" fill="none" stroke="#F2C94C" stroke-width="16" stroke-dasharray="13 17"/>
+<circle cx="300" cy="300" r="40" fill="none" stroke="#F2C94C" stroke-width="14" stroke-dasharray="9 13"/>
+<circle cx="300" cy="300" r="14" fill="#F2C94C"/>
+<ellipse cx="252" cy="256" rx="30" ry="12" fill="#fff" opacity=".22" transform="rotate(-40 252 256)"/>
+<path d="M116 236 Q116 254 134 254 Q116 254 116 272 Q116 254 98 254 Q116 254 116 236Z" fill="#FFF8E7"/>
+<path d="M492 500 Q492 520 512 520 Q492 520 492 540 Q492 520 472 520 Q492 520 492 500Z" fill="#FFF8E7"/>
 </svg>

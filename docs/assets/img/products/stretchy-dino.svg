@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" >
-<path d="M126 438 C 206 392 148 306 250 306 C 352 306 306 226 396 214" fill="none" stroke="#173A2C" stroke-width="82" stroke-linecap="round"/>
-<path d="M126 438 C 206 392 148 306 250 306 C 352 306 306 226 396 214" fill="none" stroke="#7CB342" stroke-width="60" stroke-linecap="round"/>
-<path d="M170 392 l 26 -34 l 14 40 Z M236 258 l 34 -22 l -6 42 Z M318 250 l 34 -22 l -6 42 Z" fill="#B6E07A" stroke="#173A2C" stroke-width="8" stroke-linejoin="round"/>
-<circle cx="438" cy="196" r="66" fill="#9BD05B" stroke="#173A2C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="424" cy="178" r="11" fill="#173A2C"/>
-<circle cx="462" cy="182" r="11" fill="#173A2C"/>
-<path d="M424 216 Q444 234 468 216" fill="none" stroke="#173A2C" stroke-width="9" stroke-linecap="round"/>
-<ellipse cx="414" cy="152" rx="24" ry="12" fill="#fff" opacity="0.4" transform="rotate(-24 414 152)"/>
-<path d="M112 182 Q112 200 130 200 Q112 200 112 218 Q112 200 94 200 Q112 200 112 182Z" fill="#FFF8E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+<!-- stretchy dino: soft green dino with a long stretchy tail -->
+<path d="M372 386 C 434 376 478 336 540 300 C 552 322 532 366 476 398 C 442 416 404 416 376 414 Z" fill="#8FD16A" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+<circle cx="548" cy="292" r="16" fill="none" stroke="#173A2C" stroke-width="10"/>
+<rect x="200" y="420" width="54" height="54" rx="20" fill="#8FD16A" stroke="#173A2C" stroke-width="10"/>
+<rect x="300" y="426" width="54" height="48" rx="20" fill="#8FD16A" stroke="#173A2C" stroke-width="10"/>
+<path d="M212 360 L 160 288" fill="none" stroke="#173A2C" stroke-width="74" stroke-linecap="round"/>
+<path d="M212 360 L 160 288" fill="none" stroke="#8FD16A" stroke-width="54" stroke-linecap="round"/>
+<ellipse cx="146" cy="262" rx="66" ry="50" fill="#8FD16A" stroke="#173A2C" stroke-width="10" transform="rotate(-18 146 262)"/>
+<circle cx="124" cy="244" r="9" fill="#173A2C"/><circle cx="121" cy="241" r="3" fill="#fff"/>
+<path d="M134 286 Q 150 298 168 288" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="176" cy="270" rx="13" ry="8" fill="#F19AA8" opacity=".7"/>
+<path d="M170 392 C 170 340 212 312 282 312 C 352 312 392 342 392 390 C 392 432 350 452 282 452 C 212 452 170 432 170 392 Z" fill="#8FD16A" stroke="#173A2C" stroke-width="10" stroke-linejoin="round"/>
+<path d="M232 322 L 246 286 L 264 318 Z M284 316 L 300 278 L 316 312 Z M338 322 L 352 288 L 368 324 Z" fill="#C6EC9C" stroke="#173A2C" stroke-width="8" stroke-linejoin="round"/>
+<path d="M214 420 q 22 12 44 0 M282 428 q 22 12 44 0 M338 420 q 18 10 36 0" fill="none" stroke="#C6EC9C" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="232" cy="352" rx="30" ry="12" fill="#fff" opacity=".3" transform="rotate(-24 232 352)"/>
+<path d="M496 334 q 14 -8 24 -24 M516 362 q 14 -8 24 -24" fill="none" stroke="#173A2C" stroke-width="8" stroke-linecap="round" opacity=".4"/>
+<path d="M486 118 Q486 138 506 138 Q486 138 486 158 Q486 138 466 138 Q486 138 486 118Z" fill="#FFF8E7"/>
+<path d="M88 152 Q88 168 104 168 Q88 168 88 184 Q88 168 72 168 Q88 168 88 152Z" fill="#FFF8E7"/>
+<path d="M488 508 Q488 526 506 526 Q488 526 488 544 Q488 526 470 526 Q488 526 488 508Z" fill="#FFF8E7"/>
 </svg>
