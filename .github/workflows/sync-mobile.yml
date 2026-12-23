@@ -1,0 +1,43 @@
+name: Sync mobile update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy updated files into docs
+        run: |
+          set -euo pipefail
+          base="https://fidgetfolks-j4yejr.freebuff.site"
+          files="index.html js/content.js js/app.js css/styles.css"
+          for f in $files; do
+            mkdir -p "docs/$(dirname "$f")"
+            curl -fsSL --retry 3 "$base/$f?v=$GITHUB_RUN_ID" -o "docs/$f"
+          done
+          node -e "
+          const fs = require('fs');
+          for (const p of ['docs/js/content.js', 'docs/index.html']) {
+            let s = fs.readFileSync(p, 'utf8');
+            s = s.split('https://fidgetfolks-j4yejr.freebuff.site').join('https://fidgetfolks-coder.github.io/fidgetfolks');
+            fs.writeFileSync(p, s);
+          }
+          "
+          grep -c 'reserveOpenShort' docs/js/content.js
+          grep -c 'reserve-label--short' docs/css/styles.css
+          grep -c '?v=4' docs/index.html
+          grep -c 'https://fidgetfolks-j4yejr.freebuff.site' docs/index.html && exit 1 || echo "github URLs ok"
+          git config user.name "fidgetfolks-coder"
+          git config user.email "fidgetfolks@gmail.com"
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Mobile layout fixes: header labels, book covers, shop text, safe areas"
+            git push
+          fi
