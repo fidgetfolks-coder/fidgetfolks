@@ -1,0 +1,41 @@
+name: Sync round 2 update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy updated files into docs
+        run: |
+          set -euo pipefail
+          base="https://fidgetfolks-j4yejr.freebuff.site"
+          files="js/content.js js/app.js css/styles.css sitemap.xml assets/img/book-front-cover-de.svg assets/img/book-front-cover-fr.svg assets/img/book-front-cover-it.svg assets/img/book-back-cover-de.svg assets/img/book-back-cover-fr.svg assets/img/book-back-cover-it.svg"
+          for f in $files; do
+            mkdir -p "docs/$(dirname "$f")"
+            curl -fsSL --retry 3 "$base/$f?v=$GITHUB_RUN_ID" -o "docs/$f"
+          done
+          node -e "
+          const fs = require('fs');
+          const p = 'docs/js/content.js';
+          let s = fs.readFileSync(p, 'utf8');
+          s = s.split('https://fidgetfolks-j4yejr.freebuff.site').join('https://fidgetfolks-coder.github.io/fidgetfolks');
+          fs.writeFileSync(p, s);
+          "
+          grep -c 'editionCovers' docs/js/content.js
+          grep -c 'bookCoverFront' docs/js/app.js
+          grep -c 'from one kid' docs/js/content.js && exit 1 || echo "signing placeholder gone"
+          git config user.name "fidgetfolks-coder"
+          git config user.email "fidgetfolks@gmail.com"
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Big update: layout, text and book covers in 4 languages"
+            git push
+          fi
