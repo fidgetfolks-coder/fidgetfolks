@@ -81,6 +81,7 @@ window.FIDGETFOLKS = {
     menuClose: "Close menu",
     close: "Close",
     reserveOpen: "My reserve list ({count})",
+    reserveOpenShort: "My list ({count})",
     opensNewTab: "Opens Instagram in a new tab.",
     goodToKnow: "Good to know",
     mainMenu: "Main menu",
@@ -232,6 +233,7 @@ window.FIDGETFOLKS = {
     eyebrow: "The Shop",
     title: "Pick your fidget",
     intro: "Drag, swipe or use the arrow keys to look along the row. Tap the one in the middle to open it.",
+    introGrid: "Pick the one you like. Tap Reserve to add it to My reserve list.",
     calmLink: "Prefer a simple list? Show the simple grid",
     calmLinkBack: "Show the product row instead",
     stage: {

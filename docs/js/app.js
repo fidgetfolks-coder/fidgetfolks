@@ -201,9 +201,11 @@
           '</a>' +
           '<div class="header__actions">' +
             '<button type="button" class="btn btn--primary btn--small header__reserve" data-action="open-reserve" id="headerReserve">' +
-              icon('list') + '<span data-reserve-label>' + esc(fmt(C.ui.reserveOpen, { count: cartCount() })) + '</span>' +
+              icon('list') +
+              '<span class="reserve-label--long" data-reserve-label>' + esc(fmt(C.ui.reserveOpen, { count: cartCount() })) + '</span>' +
+              '<span class="reserve-label--short" data-reserve-label-short>' + esc(fmt(C.ui.reserveOpenShort || C.ui.reserveOpen, { count: cartCount() })) + '</span>' +
             '</button>' +
-            '<button type="button" class="btn btn--outline btn--small header__menu" data-action="open-menu" aria-haspopup="dialog">' +
+            '<button type="button" class="btn btn--outline btn--small header__menu" data-action="open-menu" aria-haspopup="dialog" aria-label="' + esc(C.ui.menuOpen) + '">' +
               icon('menu') + '<span>' + esc(C.ui.menuOpen) + '</span>' +
             '</button>' +
           '</div>' +
@@ -404,7 +406,7 @@
           '<div class="shop__head">' +
             '<div>' +
               '<h2 class="section__title" id="shopTitle">' + esc(C.shop.title) + '</h2>' +
-              '<p class="section__lead">' + esc(C.shop.intro) + '</p>' +
+              '<p class="section__lead" id="shopIntro">' + esc(C.shop.intro) + '</p>' +
             '</div>' +
             '<button type="button" class="btn btn--outline btn--small shop__calm" data-action="toggle-calm" id="calmToggle">' + icon('sliders') + '<span></span></button>' +
           '</div>' +
@@ -680,6 +682,7 @@
   /* Update every "My reserve list (n)" label and the open drawer. */
   function syncCartUI() {
     qsa('[data-reserve-label]').forEach(function (el) { el.textContent = fmt(C.ui.reserveOpen, { count: cartCount() }); });
+    qsa('[data-reserve-label-short]').forEach(function (el) { el.textContent = fmt(C.ui.reserveOpenShort || C.ui.reserveOpen, { count: cartCount() }); });
     var d = qs('#reserveDialog');
     if (d && d.open) renderReserveList();
     var btn = qs('#headerReserve');
@@ -715,6 +718,7 @@
     cart = [];
     saveCart();
     qsa('[data-reserve-label]').forEach(function (el) { el.textContent = fmt(C.ui.reserveOpen, { count: 0 }); });
+    qsa('[data-reserve-label-short]').forEach(function (el) { el.textContent = fmt(C.ui.reserveOpenShort || C.ui.reserveOpen, { count: 0 }); });
     listEl.innerHTML = '';
     orderEl.hidden = true;
     successEl.hidden = false;
@@ -1204,6 +1208,8 @@
     if (grid) grid.hidden = mode !== 'grid';
     var ct = qs('#calmToggle');
     if (ct) { ct.hidden = motionQuery.matches; ct.querySelector('span').textContent = mode === '3d' ? C.shop.calmLink : C.shop.calmLinkBack; }
+    var intro = qs('#shopIntro');
+    if (intro) intro.textContent = mode === '3d' ? C.shop.intro : (C.shop.introGrid || C.shop.intro);
     if (mode === 'grid') {
       if (SC.open) closeProduct({ noFocus: true });
       qsa('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
