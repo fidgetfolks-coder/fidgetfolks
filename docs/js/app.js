@@ -69,11 +69,12 @@
   var CART_KEY = 'fidgetfolks-cart-v1';
   var FORM_TIMES_KEY = 'fidgetfolks-form-times-v1';
 
-  var defaultComfort = function () { return { text: 'normal', space: 'normal', font: 'lexend', calm: false }; };
+  var defaultComfort = function () { return { text: 'normal', space: 'normal', font: 'lexend', calm: false, view: 'auto' }; };
   var comfort = Object.assign(defaultComfort(), store.get(COMFORT_KEY, {}) || {});
   if (['normal', 'big', 'extra'].indexOf(comfort.text) < 0) comfort.text = 'normal';
   if (['normal', 'wide'].indexOf(comfort.space) < 0) comfort.space = 'normal';
   if (['lexend', 'plain'].indexOf(comfort.font) < 0) comfort.font = 'lexend';
+  if (['auto', 'row', 'grid'].indexOf(comfort.view) < 0) comfort.view = 'auto';
   comfort.calm = comfort.calm === true;
 
   /* Calm mode is on when the visitor chose it, or when the device asks
@@ -215,11 +216,10 @@
       return '<img class="hero__floater hero__floater--' + (i + 1) + '" src="' + esc(src) + '" alt="" width="220" height="220" draggable="false">';
     }).join('');
     var chips = C.hero.chips.map(function (c) {
-      return '<li class="chip">' + icon('check') + '<span>' + esc(c) + '</span></li>';
+      return '<li class="chip"><span>' + esc(c) + '</span></li>';
     }).join('');
     return '' +
       '<section class="hero" id="home" aria-labelledby="heroTitle">' +
-        '<div class="hero__blobs" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span><span class="blob blob--4"></span></div>' +
         '<div class="wrap hero__grid">' +
           '<div class="hero__text">' +
             '<h1 class="hero__title" id="heroTitle"><span class="hero__line">' + esc(C.hero.titleLine1) + '</span> <span class="hero__line hero__line--accent">' + esc(C.hero.titleLine2) + '</span></h1>' +
@@ -230,30 +230,31 @@
             '</div>' +
             '<ul class="chips" aria-label="' + esc(C.ui.goodToKnow) + '">' + chips + '</ul>' +
           '</div>' +
-          '<div class="hero__art" aria-hidden="true"><span class="hero__ring"></span>' + floaters + '</div>' +
+          '<div class="hero__art" aria-hidden="true">' + floaters + '</div>' +
+          '<p class="hero__note">' + esc(C.hero.artNote) + '</p>' +
         '</div>' +
       '</section>';
   }
 
   function stefanoHTML() {
-    var cards = C.stefano.cards.map(function (c) {
-      return '<li class="fact-card"><span class="fact-card__icon">' + icon(c.icon) + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.text) + '</p></li>';
+    var story = C.stefano.story.map(function (p) {
+      return '<p>' + esc(p) + '</p>';
     }).join('');
     var voice = C.stefano.voice.map(function (v) {
       return '<article class="voice-card"><h3>' + esc(v.heading) + '</h3><p class="voice-card__text">' + esc(v.text) + '</p><p class="voice-card__note">' + esc(v.note) + '</p></article>';
     }).join('');
     return '' +
-      '<section class="section section--white" id="stefano" aria-labelledby="stefanoTitle" data-reveal>' +
+      '<section class="section section--white stefano" id="stefano" aria-labelledby="stefanoTitle" data-reveal>' +
         '<div class="wrap">' +
-          '<p class="eyebrow">' + icon('spinner', 'eyebrow__icon') + '<span>' + esc(C.stefano.eyebrow) + '</span></p>' +
-          '<div class="stefano__head">' +
-            '<div class="stefano__intro">' +
-              '<h2 class="section__title" id="stefanoTitle">' + esc(C.stefano.title) + '</h2>' +
+          '<p class="eyebrow"><span>' + esc(C.stefano.eyebrow) + '</span></p>' +
+          '<h2 class="section__title" id="stefanoTitle">' + esc(C.stefano.title) + '</h2>' +
+          '<div class="stefano__story">' +
+            '<div class="stefano__text">' +
               '<p class="section__lead">' + esc(C.stefano.intro) + '</p>' +
+              story +
             '</div>' +
             '<img class="stefano__art" src="' + esc(C.stefano.illustration) + '" alt="' + esc(C.stefano.illustrationAlt) + '" width="260" height="260" loading="lazy" decoding="async">' +
           '</div>' +
-          '<ul class="fact-grid">' + cards + '</ul>' +
           '<div class="voice-grid">' + voice + '</div>' +
         '</div>' +
       '</section>';
@@ -261,7 +262,7 @@
 
   function bookHTML() {
     var points = C.book.points.map(function (p) {
-      return '<li>' + icon('check') + '<span>' + esc(p) + '</span></li>';
+      return '<li><span>' + esc(p) + '</span></li>';
     }).join('');
     var editions = C.book.editions.map(function (e, i) {
       return '<label class="pill"><input type="radio" name="book-edition" value="' + esc(e) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(e) + '</span></label>';
@@ -270,29 +271,28 @@
       return '<label class="pill"><input type="radio" name="book-format" value="' + esc(f) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(f) + '</span></label>';
     }).join('');
     var frames = C.book.peek.frames.map(function (t) {
-      return '<li class="peek__frame">' + icon('book') + '<span class="peek__quote">' + esc(t) + '</span></li>';
+      return '<li class="peek__frame"><span class="peek__quote">' + esc(t) + '</span></li>';
     }).join('');
     return '' +
       '<section class="section section--green book" id="the-book" aria-labelledby="bookTitle" data-reveal>' +
         '<div class="wrap">' +
-          '<p class="eyebrow eyebrow--light">' + icon('book', 'eyebrow__icon') + '<span>' + esc(C.book.eyebrow) + '</span></p>' +
+          '<p class="eyebrow eyebrow--light"><span>' + esc(C.book.eyebrow) + '</span></p>' +
           '<h2 class="section__title" id="bookTitle">' + esc(C.book.title) + '</h2>' +
           '<p class="section__lead">' + esc(C.book.byline) + '</p>' +
           '<div class="book-card">' +
             '<div class="book-card__cover">' +
               '<div class="covers">' +
                 '<figure class="cover cover--front">' +
-                  '<img src="' + esc(C.book.cover) + '" alt="' + esc(C.book.coverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
+                  '<img id="bookCoverFront" src="' + esc(C.book.cover) + '" alt="' + esc(C.book.coverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
                 '</figure>' +
                 '<figure class="cover cover--back">' +
-                  '<img src="' + esc(C.book.backCover) + '" alt="' + esc(C.book.backCoverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
+                  '<img id="bookCoverBack" src="' + esc(C.book.backCover) + '" alt="' + esc(C.book.backCoverAlt) + '" width="600" height="800" loading="lazy" decoding="async">' +
                 '</figure>' +
               '</div>' +
             '</div>' +
             '<div class="book-card__body">' +
               '<p class="book-intro">' + esc(C.book.intro) + '</p>' +
               '<ul class="ticks">' + points + '</ul>' +
-              '<p class="placeholder-text placeholder-text--inline">' + esc(C.book.signingNote) + '</p>' +
               '<div class="book-picker">' +
                 '<fieldset class="pills"><legend>' + esc(C.book.editionLabel) + '</legend><div class="pills__row">' + editions + '</div></fieldset>' +
                 '<fieldset class="pills"><legend>' + esc(C.book.formatLabel) + '</legend><div class="pills__row">' + formats + '</div></fieldset>' +
@@ -322,7 +322,6 @@
           '<button type="button" class="stage__btn" data-stage-index="' + i + '" aria-label="' + esc(p.name + ', ' + C.ui.priceSpoken(p.price, p)) + '">' +
             '<span class="stage__float">' +
               '<img class="stage__img" alt="" width="600" height="600" draggable="false" data-src="' + esc(p.photo) + '">' +
-              '<span class="stage__reflect" aria-hidden="true"><img alt="" width="600" height="600" draggable="false" data-src="' + esc(p.photo) + '" data-reflect></span>' +
             '</span>' +
           '</button>' +
         '</li>';
@@ -334,13 +333,7 @@
       '<div class="showcase" id="showcase" data-reveal>' +
         '<div class="showcase__progress" aria-hidden="true"><span id="stageProgress"></span></div>' +
         '<div class="showcase__viewport" id="stageViewport" role="region" aria-roledescription="carousel" aria-label="' + esc(ST.carouselLabel) + '">' +
-          '<div class="stage" aria-hidden="true">' +
-            '<div class="stage__glow" id="glowA"></div>' +
-            '<div class="stage__glow" id="glowB"></div>' +
-            '<div class="stage__spot"></div>' +
-            '<div class="stage__halo"></div>' +
-            '<div class="stage__floor"></div>' +
-          '</div>' +
+          '<div class="stage" aria-hidden="true"><div class="stage__floor"></div></div>' +
           '<div class="stage__track">' +
             '<ul class="stage__list" id="stageList" aria-label="' + esc(ST.listLabel) + '">' + items + '</ul>' +
           '</div>' +
@@ -348,7 +341,6 @@
           '<button type="button" class="stage__arrow stage__arrow--prev" id="stagePrev" data-action="stage-prev" aria-label="' + esc(ST.prev) + '">' + icon('arrowLeft') + '</button>' +
           '<button type="button" class="stage__arrow stage__arrow--next" id="stageNext" data-action="stage-next" aria-label="' + esc(ST.next) + '">' + icon('arrowRight') + '</button>' +
           '<div class="stage__dots" id="stageDots" role="group" aria-label="' + esc(ST.listLabel) + '">' + dots + '</div>' +
-          '<p class="showcase__hint" id="stageHint" hidden>' + icon('spinner') + '<span>' + esc(ST.hint) + '</span></p>' +
           '<p class="sr-only" id="stageLive" aria-live="polite" aria-atomic="true"></p>' +
         '</div>' +
         '<aside class="detail" id="detailPanel" role="region" aria-label="' + esc(ST.panelLabel) + '" tabindex="-1"></aside>' +
@@ -376,7 +368,7 @@
 
   function gridCard(p) {
     var out = p.availability === 'Sold out';
-    var ph = p.photoNeeded ? '<span class="ph-tag ph-tag--media">' + esc(fmt(C.ui.photoTag, { what: p.photoNeeded })) + '</span>' : '';
+    var ph = p.photoNeeded ? '<span class="ph-tag ph-tag--media">' + esc(C.ui.photoTag) + '</span>' : '';
     return '' +
       '<li class="product-card' + (out ? ' is-out' : '') + '" id="card-' + esc(p.id) + '" data-card="' + esc(p.id) + '">' +
         '<div class="product-card__media">' +
@@ -408,19 +400,17 @@
     return '' +
       '<section class="section section--cream shop" id="shop" aria-labelledby="shopTitle" data-reveal>' +
         '<div class="wrap">' +
-          '<p class="eyebrow">' + icon('spinner', 'eyebrow__icon') + '<span>' + esc(C.shop.eyebrow) + '</span></p>' +
+          '<p class="eyebrow"><span>' + esc(C.shop.eyebrow) + '</span></p>' +
           '<div class="shop__head">' +
             '<div>' +
               '<h2 class="section__title" id="shopTitle">' + esc(C.shop.title) + '</h2>' +
               '<p class="section__lead">' + esc(C.shop.intro) + '</p>' +
-              '<p class="shop__tip">' + esc(C.shop.mouseTip) + '</p>' +
             '</div>' +
             '<button type="button" class="btn btn--outline btn--small shop__calm" data-action="toggle-calm" id="calmToggle">' + icon('sliders') + '<span></span></button>' +
           '</div>' +
           '<noscript><p>The product list needs JavaScript. Please turn it on, or find us on Instagram.</p></noscript>' +
           showcaseHTML() +
           '<ul class="grid" id="productGrid" aria-label="' + esc(C.shop.grid.label) + '" hidden>' + grid + '</ul>' +
-          '<p class="fineprint shop__draft">' + icon('check') + '<span>' + esc(C.shop.draftNote) + '</span></p>' +
         '</div>' +
       '</section>';
   }
@@ -434,20 +424,19 @@
         ? '<label class="select-field"><span>' + esc(C.bundles.variantLabel) + '</span>' + '<select data-bundle-variant="' + i + '">' + opts + '</select></label>'
         : '';
       return '' +
-        '<li class="bundle-card" style="--glow:' + esc(b.glow) + '">' +
-          '<span class="bundle-card__icon">' + icon(b.icon) + '</span>' +
-          '<p class="tag">' + esc(fmt(C.bundles.ideaLabel, { n: i + 1, idea: b.idea })) + '</p>' +
+        '<li class="bundle-card">' +
+          '<p class="tag">' + esc(b.idea) + '</p>' +
           '<h3>' + esc(b.name) + '</h3>' +
           '<p class="bundle-card__contents">' + esc(b.contents) + '</p>' +
           '<p class="price">' + esc(b.priceLabel) + '</p>' +
           picker +
-          '<button type="button" class="btn btn--outline" data-action="add-bundle" data-bundle="' + i + '">' + icon('gift') + '<span>' + esc(C.bundles.askLabel) + '</span></button>' +
+          '<button type="button" class="btn btn--outline" data-action="add-bundle" data-bundle="' + i + '"><span>' + esc(C.bundles.askLabel) + '</span></button>' +
         '</li>';
     }).join('');
     return '' +
       '<section class="section section--white" id="bundles" aria-labelledby="bundlesTitle" data-reveal>' +
         '<div class="wrap">' +
-          '<p class="eyebrow">' + icon('gift', 'eyebrow__icon') + '<span>' + esc(C.bundles.eyebrow) + '</span></p>' +
+          '<p class="eyebrow"><span>' + esc(C.bundles.eyebrow) + '</span></p>' +
           '<h2 class="section__title" id="bundlesTitle">' + esc(C.bundles.title) + '</h2>' +
           '<p class="section__lead">' + esc(C.bundles.intro) + '</p>' +
           '<ul class="bundle-grid">' + cards + '</ul>' +
@@ -457,11 +446,9 @@
   }
 
   function orderHTML() {
-    var steps = C.order.steps.map(function (s, i) {
+    var steps = C.order.steps.map(function (s) {
       return '' +
         '<li class="step">' +
-          '<span class="step__num" aria-hidden="true">' + (i + 1) + '</span>' +
-          '<span class="step__icon">' + icon(s.icon) + '</span>' +
           '<h3>' + esc(s.title) + '</h3>' +
           '<p>' + esc(s.text) + '</p>' +
         '</li>';
@@ -469,10 +456,11 @@
     return '' +
       '<section class="section section--cream" id="order" aria-labelledby="orderTitle" data-reveal>' +
         '<div class="wrap">' +
-          '<p class="eyebrow">' + icon('spinner', 'eyebrow__icon') + '<span>' + esc(C.order.eyebrow) + '</span></p>' +
+          '<p class="eyebrow"><span>' + esc(C.order.eyebrow) + '</span></p>' +
           '<h2 class="section__title" id="orderTitle">' + esc(C.order.title) + '</h2>' +
           '<ol class="steps">' + steps + '</ol>' +
-          '<div class="order-note">' + icon('heart') + '<p>' + esc(C.order.note) + '</p></div>' +
+          '<p class="order-collect">' + esc(C.order.collect) + '</p>' +
+          '<div class="order-note"><p>' + esc(C.order.note) + '</p></div>' +
           '<p class="order-small">' + esc(C.order.under18) + '</p>' +
         '</div>' +
       '</section>';
@@ -482,7 +470,7 @@
     return '' +
       '<section class="section section--green follow" id="follow" aria-labelledby="followTitle" data-reveal>' +
         '<div class="wrap">' +
-          '<p class="eyebrow eyebrow--light">' + icon('spinner', 'eyebrow__icon') + '<span>' + esc(C.follow.eyebrow) + '</span></p>' +
+          '<p class="eyebrow eyebrow--light"><span>' + esc(C.follow.eyebrow) + '</span></p>' +
           '<h2 class="section__title" id="followTitle">' + esc(C.follow.title) + '</h2>' +
           '<p class="section__lead">' + esc(C.follow.text) + '</p>' +
           '<p class="follow__handle">' + esc(C.follow.handleNote) + '</p>' +
@@ -567,6 +555,7 @@
                 '</div>' +
                 '<div class="hp" aria-hidden="true"><label for="ff-website">' + esc(C.ui.honeypot) + '</label><input id="ff-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
                 '<button type="submit" class="btn btn--primary btn--big btn--block" id="reserveSubmit">' + icon('send') + '<span>' + esc(C.reserve.submit) + '</span></button>' +
+                '<p class="form__privacy">' + esc(C.reserve.privacyNote) + '</p>' +
               '</form>' +
             '</div>' +
           '</div>' +
@@ -834,8 +823,8 @@
      ================================================================== */
   var SC = {
     root: null, viewport: null, list: null, items: [], dots: [], dotsWrap: null, label: null, live: null,
-    hint: null, panel: null, prev: null, next: null, progress: null, glow: [], glowOn: 0,
-    index: 0, pos: 0, open: false, engaged: false, drag: null, wheelAcc: 0, liveTimer: 0, raf: 0,
+    panel: null, prev: null, next: null, progress: null,
+    index: 0, pos: 0, open: false, drag: null, liveTimer: 0, raf: 0,
     suppressClickUntil: 0, bound: false, loaded: {},
     m: { spacing: 220, depth: 190, range: 2.4, mobile: false, w: 0, h: 0 }
   };
@@ -856,9 +845,8 @@
   function ensureImages(i) {
     if (SC.loaded[i]) return;
     var li = SC.items[i]; if (!li) return;
-    var im = li.querySelector('img[data-src]'), rf = li.querySelector('img[data-reflect]');
+    var im = li.querySelector('img[data-src]');
     if (im && !im.getAttribute('src')) im.src = im.getAttribute('data-src');
-    if (rf && !rf.getAttribute('src')) rf.src = rf.getAttribute('data-src');
     SC.loaded[i] = true;
   }
 
@@ -868,7 +856,7 @@
     var m = SC.m;
     SC.items.forEach(function (li, i) {
       var d = i - SC.pos, ad = Math.abs(d);
-      var tf, op, blur = 0, pe = '';
+      var tf, op, pe = '';
 
       if (SC.open) {
         if (i === SC.index) {
@@ -894,7 +882,6 @@
         var scale = ad <= 1 ? 1.25 - 0.35 * ad : 0.9 - 0.08 * Math.min(ad - 1, 3);
         op = clamp(1 - 0.26 * ad, 0, 1);
         if (!vis) op = 0;
-        blur = ad > 0.6 ? Math.min((ad - 0.6) * 1.9, 3.4) : 0;
         tf = 'translate3d(calc(-50% + ' + x3.toFixed(2) + 'px), calc(-50% + ' + y3.toFixed(2) + 'px), ' + z3.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
         li.style.zIndex = '';
         pe = ad > m.range ? 'none' : '';
@@ -903,15 +890,8 @@
 
       li.style.transform = tf;
       li.style.opacity = op.toFixed(3);
-      li.style.filter = (!SC.open && blur > 0.05) ? 'blur(' + blur.toFixed(2) + 'px)' : '';
       li.style.pointerEvents = SC.open ? 'none' : pe;
     });
-  }
-
-  function showHint() {
-    if (!SC.hint) return;
-    if (SC.engaged && !SC.open && !SC.m.mobile) SC.hint.hidden = false;
-    else SC.hint.hidden = true;
   }
 
   function announce() {
@@ -933,32 +913,14 @@
       if (i === SC.index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
     SC.progress.style.transform = 'scaleX(' + ((SC.index + 1) / N).toFixed(4) + ')';
-    SC.label.innerHTML = '<span class="stage__label-name">' + esc(p.name) + '</span><span class="stage__label-price">' + esc(priceText(p)) + '</span>';
+    SC.label.innerHTML = '<span class="stage__label-name">' + esc(p.name) + '</span>' +
+      (p.photoNeeded ? '<span class="stage__label-tag">' + esc(C.ui.photoTag) + '</span>' : '') +
+      '<span class="stage__label-price">' + esc(priceText(p)) + '</span>';
     var ct = qs('#calmToggle');
     if (ct) {
       ct.hidden = motionQuery.matches;
-      ct.querySelector('span').textContent = calmActive() ? C.shop.calmLinkBack : C.shop.calmLink;
+      ct.querySelector('span').textContent = mode === '3d' ? C.shop.calmLink : C.shop.calmLinkBack;
     }
-  }
-
-  function setGlow(hex) {
-    /* Make two radial layers and crossfade between them (about 700 ms in CSS). */
-    var m = SC.m;
-    var gx = m.mobile ? '50%' : '67%', gy = m.mobile ? '32%' : '46%';
-    var rgb = hexToRgb(hex);
-    var grad = 'radial-gradient(ellipse 95% 120% at ' + gx + ' ' + gy + ', rgba(' + rgb + ',.96) 0%, rgba(' + rgb + ',.66) 40%, rgba(' + rgb + ',.1) 90%)';
-    var nextLayer = SC.glow[SC.glowOn], other = SC.glow[1 - SC.glowOn];
-    nextLayer.style.background = grad;
-    nextLayer.classList.add('is-on');
-    other.classList.remove('is-on');
-    SC.glowOn = 1 - SC.glowOn;
-  }
-  function hexToRgb(hex) {
-    var h = String(hex || '').replace('#', '');
-    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-    var n = parseInt(h, 16);
-    if (!isFinite(n)) return '232,121,142';
-    return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
   }
 
   function goTo(i, opts) {
@@ -970,7 +932,6 @@
     SC.list.classList.remove('is-dragging');
     if (SC.open) {
       renderDetail(i);
-      setGlow(products[i].glow);
       /* keep the shareable link in step while moving through the row */
       try { history.replaceState(null, '', '#' + products[i].id); } catch (e) { /* file:// */ }
     }
@@ -989,7 +950,9 @@
     var opts = p.options ? '<div class="detail__opts">' + optionsHTML(p, 'detail', 'data-detail-opt') + '</div>' : '';
     SC.panel.innerHTML = '' +
       '<div class="detail__top">' +
-        '<p class="tag">' + esc(p.category || ST.categoryFallback) + '</p>' +
+        '<div class="detail__tags"><p class="tag">' + esc(p.category || ST.categoryFallback) + '</p>' +
+          (p.photoNeeded ? '<p class="tag tag--drawing">' + esc(C.ui.photoTag) + '</p>' : '') +
+        '</div>' +
         '<button type="button" class="icon-btn detail__close" data-action="stage-close" aria-label="' + esc(ST.close) + '">' + icon('close') + '</button>' +
       '</div>' +
       '<h3 class="detail__name">' + esc(p.name) + '</h3>' +
@@ -1028,8 +991,6 @@
       if (j === i) b.removeAttribute('aria-hidden'); else b.setAttribute('aria-hidden', 'true');
     });
     [SC.prev, SC.next, SC.dotsWrap].forEach(function (el) { el.inert = true; el.setAttribute('aria-hidden', 'true'); });
-    SC.hint.hidden = true;
-    setGlow(products[i].glow);
     renderDetail(i);
     applyLayout();
     updateControls();
@@ -1046,7 +1007,6 @@
     SC.root.classList.remove('is-open');
     root.classList.remove('showcase-open');
     SC.panel.innerHTML = '';
-    SC.glow.forEach(function (g) { g.classList.remove('is-on'); });
     SC.items.forEach(function (li) {
       var b = li.querySelector('button');
       b.tabIndex = 0;
@@ -1072,26 +1032,12 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); if (i < N - 1) goTo(i + 1, { focusItem: true }); }
       else if (e.key === 'Home') { e.preventDefault(); goTo(0, { focusItem: true }); }
       else if (e.key === 'End') { e.preventDefault(); goTo(N - 1, { focusItem: true }); }
-      return;
-    }
-    if (e.key === 'Escape' && SC.engaged && !SC.open) {
-      SC.engaged = false;
-      showHint();
-      if (document.activeElement && SC.root.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
-      e.preventDefault();
     }
   }
 
   function onDocKeydown(e) {
     if (mode !== '3d') return;
-    if (!SC.open) {
-      /* Esc leaves the row even after a mouse click moved focus to the page body. */
-      if (e.key === 'Escape' && SC.engaged) {
-        SC.engaged = false; SC.wheelAcc = 0; showHint();
-        if (document.activeElement && SC.root.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
-      }
-      return;
-    }
+    if (!SC.open) return;
     if (e.key === 'Escape') { e.preventDefault(); closeProduct(); return; }
     var t = e.target;
     if (t && t.closest && t.closest('select, input, textarea')) return;
@@ -1111,8 +1057,6 @@
       /* drags may start on a product or on the stage; not on arrows, dots or the hint */
       if (e.target.closest && e.target.closest('.stage__arrow, .stage__dots, .showcase__hint')) return;
     }
-    SC.engaged = true;
-    showHint();
     SC.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, pos0: SC.pos, t0: performance.now(), lastX: e.clientX, lastT: performance.now(), vx: 0, moved: false, open: SC.open, raf: 0, captured: false };
     /* Do NOT capture the pointer yet: pointer capture would turn a simple tap
        on a product into a click on the stage. Capture only when a drag starts. */
@@ -1178,24 +1122,9 @@
     goTo(target);
   }
 
-  /* ----- mouse wheel / trackpad ----- */
-  function onWheel(e) {
-    if (mode !== '3d' || SC.open || !SC.engaged) return;
-    var raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(raw) < 1) return;
-    var delta = e.deltaMode === 1 ? raw * 16 : raw;
-    var dir = delta > 0 ? 1 : -1;
-    var target = SC.index + dir;
-    if (target < 0 || target > N - 1) {
-      /* End of the row: let the page scroll normally. */
-      SC.engaged = false; SC.wheelAcc = 0; showHint();
-      return;
-    }
-    e.preventDefault();
-    SC.wheelAcc += delta;
-    if (Math.abs(SC.wheelAcc) >= 36) { SC.wheelAcc = 0; goTo(target); }
-  }
-
+  /* ----- mouse wheel / trackpad -----
+     The product row never captures the wheel. The page always scrolls normally. */
+  
   function initShowcase() {
     SC.root = qs('#showcase');
     if (!SC.root) return;
@@ -1206,12 +1135,10 @@
     SC.dotsWrap = qs('#stageDots');
     SC.label = qs('#stageLabel');
     SC.live = qs('#stageLive');
-    SC.hint = qs('#stageHint');
     SC.panel = qs('#detailPanel');
     SC.prev = qs('#stagePrev');
     SC.next = qs('#stageNext');
     SC.progress = qs('#stageProgress');
-    SC.glow = [qs('#glowA'), qs('#glowB')];
     if (SC.bound) return;
     SC.bound = true;
 
@@ -1237,39 +1164,21 @@
     SC.root.addEventListener('keydown', onStageKeydown);
     document.addEventListener('keydown', onDocKeydown);
 
-    /* Focus inside the showcase = the wheel moves the row. Focus out = page scroll is normal again. */
+    /* Keyboard focus on a product brings it to the middle of the row. */
     SC.root.addEventListener('focusin', function (e) {
       if (mode !== '3d' || SC.open) return;
-      SC.engaged = true;
-      showHint();
       var btn = e.target.closest ? e.target.closest('[data-stage-index]') : null;
       if (btn) {
         var i = parseInt(btn.getAttribute('data-stage-index'), 10);
         if (i !== SC.index && !SC.drag) goTo(i);
       }
     });
-    SC.root.addEventListener('focusout', function (e) {
-      /* A click on the stage blurs the old button while the pointer is down:
-         keep the row engaged in that case (SC.drag is set until pointerup). */
-      if (SC.drag || SC.root.contains(e.relatedTarget)) return;
-      SC.engaged = false;
-      showHint();
-    });
 
-    /* Drag, swipe, tap */
+    /* Drag, swipe, tap. The page wheel and touch scroll are never captured. */
     SC.viewport.addEventListener('pointerdown', onPointerDown);
     SC.viewport.addEventListener('pointermove', onPointerMove);
     SC.viewport.addEventListener('pointerup', onPointerUp);
     SC.viewport.addEventListener('pointercancel', onPointerUp);
-
-    /* Wheel: only while the visitor is "in" the row (focused or clicked it) */
-    SC.root.addEventListener('wheel', onWheel, { passive: false });
-
-    /* If the mouse leaves the showcase, the row lets go of the wheel. */
-    SC.root.addEventListener('mouseleave', function () {
-      if (SC.open || SC.drag) return;
-      SC.engaged = false; showHint();
-    });
 
     measure();
     applyLayout();
@@ -1279,19 +1188,24 @@
   /* ==================================================================
      SHOWCASE / GRID MODE SWITCHING
      ================================================================== */
+  function isPhone() { return window.matchMedia('(max-width: 820px)').matches; }
+
   function updateMode() {
-    var next = (!calmActive() && supports3D && !slowDevice) ? '3d' : 'grid';
+    var next = 'grid';
+    if (!calmActive() && supports3D && !slowDevice) {
+      if (comfort.view === 'row') next = '3d';
+      else if (comfort.view === 'grid') next = 'grid';
+      else next = isPhone() ? 'grid' : '3d';
+    }
     mode = next;
     modeApplied = true;
     var sc = qs('#showcase'), grid = qs('#productGrid');
     if (sc) sc.hidden = mode !== '3d';
     if (grid) grid.hidden = mode !== 'grid';
     var ct = qs('#calmToggle');
-    if (ct) { ct.hidden = motionQuery.matches; ct.querySelector('span').textContent = calmActive() ? C.shop.calmLinkBack : C.shop.calmLink; }
+    if (ct) { ct.hidden = motionQuery.matches; ct.querySelector('span').textContent = mode === '3d' ? C.shop.calmLink : C.shop.calmLinkBack; }
     if (mode === 'grid') {
       if (SC.open) closeProduct({ noFocus: true });
-      SC.engaged = false;
-      if (SC.hint) SC.hint.hidden = true;
       qsa('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
     } else if (SC.root && !SC.root.hidden) {
       window.requestAnimationFrame(function () {
@@ -1386,6 +1300,13 @@
     var vars = { edition: ed.value, format: fo.value, price: bookPrice(fo.value) };
     var pr = qs('#bookPrice');
     if (pr) pr.textContent = fmt(C.book.priceTemplate, vars);
+    /* Show the front and back cover in the chosen language. */
+    var cv = (C.book.editionCovers || {})[ed.value];
+    if (cv) {
+      var f = qs('#bookCoverFront'), b = qs('#bookCoverBack');
+      if (f) { f.src = cv.front; f.alt = cv.frontAlt; }
+      if (b) { b.src = cv.back; b.alt = cv.backAlt; }
+    }
   }
 
   /* --- status helper for Reserve buttons --- */
@@ -1455,7 +1376,8 @@
         break;
       case 'toggle-calm':
         if (motionQuery.matches) break;
-        comfort.calm = !calmActive();
+        comfort.calm = false;
+        comfort.view = mode === '3d' ? 'grid' : 'row';
         saveComfort();
         applyComfort();
         break;
@@ -1522,10 +1444,15 @@
     }
   }
 
+  function headerOffset() {
+    var h = qs('.header');
+    return (h ? h.offsetHeight : 74) + 12;
+  }
+
   function scrollToId(id) {
     var el = document.getElementById(id);
     if (!el) return;
-    var top = el.getBoundingClientRect().top + window.scrollY - 78;
+    var top = el.getBoundingClientRect().top + window.scrollY - headerOffset();
     var smooth = !calmActive() && !motionQuery.matches;
     window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
   }
@@ -1544,7 +1471,7 @@
     });
   }
 
-  /* --- gentle fade-up when a section scrolls into view --- */
+  /* --- gentle fade-up when a block scrolls into view (once per element) --- */
   function initReveal() {
     var els = qsa('[data-reveal]');
     if (calmActive() || motionQuery.matches || !('IntersectionObserver' in window)) {
@@ -1556,6 +1483,16 @@
         if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* --- pause animations while a block is off screen --- */
+  function initPause() {
+    if (!('IntersectionObserver' in window)) return;
+    var els = qsa('.hero, .showcase');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('is-offscreen', !en.isIntersecting); });
+    }, { rootMargin: '80px 0px 80px 0px' });
     els.forEach(function (el) { io.observe(el); });
   }
 
@@ -1571,7 +1508,7 @@
     var shop = qs('#shop');
     if (shop) {
       shop.classList.add('is-visible');
-      var top = shop.getBoundingClientRect().top + window.scrollY - 78;
+      var top = shop.getBoundingClientRect().top + window.scrollY - headerOffset();
       try { window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
     }
     if (mode === '3d') {
@@ -1651,6 +1588,7 @@
   bindDialogs();
   applyComfort();
   initReveal();
+  initPause();
   updateBookInfo();
   renderReserveList();
   injectStructuredData();
@@ -1659,6 +1597,7 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
+    updateMode();
     if (mode !== '3d' || !SC.root) return;
     measure(); applyLayout();
   });

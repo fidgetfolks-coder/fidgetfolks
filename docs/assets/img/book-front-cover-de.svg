@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img">
+<rect width="600" height="800" fill="#FFFFFF"/>
+<rect width="600" height="16" fill="#1B2B5A"/>
+<rect y="16" width="600" height="12" fill="#F58220"/>
+<g font-family="'Arial Black', 'Arial Bold', Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+  <text x="300" y="140" font-size="72" fill="#1B2B5A" textLength="536" lengthAdjust="spacingAndGlyphs">NICHT DUMM,</text>
+  <text x="300" y="222" font-size="74" fill="#F58220" textLength="546" lengthAdjust="spacingAndGlyphs">NUR ANDERS</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#2B7DE0">
+  <text x="300" y="286" font-size="26">Ein ehrlicher Leitfaden für Kinder</text>
+  <text x="300" y="320" font-size="26">zu ADHS, Legasthenie und Dysgrafie</text>
+</g>
+<line x1="228" y1="366" x2="372" y2="366" stroke="#F58220" stroke-width="8" stroke-linecap="round"/>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+  <text x="300" y="468" font-size="24" font-weight="700" letter-spacing="2" fill="#2B7DE0">GESCHRIEBEN VON</text>
+  <text x="300" y="524" font-size="44" font-weight="900" fill="#1B2B5A" textLength="440" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black', 'Arial Bold', Arial, Helvetica, sans-serif">STEFANO COLUCCIA</text>
+</g>
+<rect y="772" width="600" height="12" fill="#F58220"/>
+<rect y="784" width="600" height="16" fill="#1B2B5A"/>
+</svg>

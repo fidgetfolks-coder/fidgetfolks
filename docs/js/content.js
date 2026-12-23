@@ -87,7 +87,7 @@ window.FIDGETFOLKS = {
     honeypot: "Leave this box empty",
     each: " each",
     placeholderTag: "Placeholder",
-    photoTag: "[PLACEHOLDER: photo — {what}]",
+    photoTag: "Drawing",
     priceTbcShort: "[PLACEHOLDER: price]",
     // Words for screen readers in the show case
     productSpoken: "Product {n} of {total}: {name}, {price}",
@@ -138,8 +138,9 @@ window.FIDGETFOLKS = {
       "A grown-up confirms every order",
       "Easy-to-read book"
     ],
-    // Decorative pictures floating in the hero. They are illustrations
-    // until real photos arrive. alt="" because they are decoration.
+    // Decorative pictures floating in the hero. They are drawings, not
+    // photos yet. alt="" because they are decoration.
+    artNote: "Drawings, not photos yet.",
     floaters: [
       "assets/img/products/mochi-squishy.svg",
       "assets/img/products/pop-keychain-heart.svg",
@@ -156,11 +157,10 @@ window.FIDGETFOLKS = {
     intro: "Stefano is 12. He wrote a book, loves basketball, and starts a lot of businesses. FidgetFolks is his newest one.",
     illustration: "assets/img/stefano.svg",
     illustrationAlt: "Illustration of a basketball and a fidget spinner",
-    cards: [
-      { icon: "star", title: "12 years old", text: "Stefano is 12. He wrote the book Not Dumb, Just Different." },
-      { icon: "ball", title: "Basketball fan", text: "When he is not building something, he is usually playing basketball." },
-      { icon: "bulb", title: "More than ten businesses", text: "FidgetFolks is not his first business. He has started more than ten." },
-      { icon: "heart", title: "FidgetFolks is the newest one", text: "A community for kids whose brains and hands do not like to sit still." }
+    story: [
+      "He wrote the book Not Dumb, Just Different.",
+      "When he is not building something, he is usually playing basketball. FidgetFolks is not his first business. He has started more than ten businesses.",
+      "FidgetFolks is the newest one: a community for kids whose brains and hands do not like to sit still."
     ],
     // Stefano wrote these two cards in his own words.
     voice: [
@@ -198,9 +198,15 @@ window.FIDGETFOLKS = {
       "Editions in English, German, French and Italian.",
       "Comes as a printed book or a PDF."
     ],
-    signingNote: "[PLACEHOLDER: say if the printed book is signed \"from one kid to another\", or remove this line]",
     editionLabel: "Edition",
     editions: ["English", "German", "French", "Italian"],
+    // Front and back cover in each language. The cover pictures change when a reader picks an edition.
+    editionCovers: {
+      English: { front: "assets/img/book-front-cover.svg", back: "assets/img/book-back-cover.svg", frontAlt: "Front cover of Not Dumb, Just Different (English edition)", backAlt: "Back cover of Not Dumb, Just Different (English edition)" },
+      German: { front: "assets/img/book-front-cover-de.svg", back: "assets/img/book-back-cover-de.svg", frontAlt: "Front cover of Not Dumb, Just Different (German edition)", backAlt: "Back cover of Not Dumb, Just Different (German edition)" },
+      French: { front: "assets/img/book-front-cover-fr.svg", back: "assets/img/book-back-cover-fr.svg", frontAlt: "Front cover of Not Dumb, Just Different (French edition)", backAlt: "Back cover of Not Dumb, Just Different (French edition)" },
+      Italian: { front: "assets/img/book-front-cover-it.svg", back: "assets/img/book-back-cover-it.svg", frontAlt: "Front cover of Not Dumb, Just Different (Italian edition)", backAlt: "Back cover of Not Dumb, Just Different (Italian edition)" }
+    },
     formatLabel: "Format",
     formats: ["Printed", "PDF"],
     // The book costs the same in every language. Only the format changes the price.
@@ -224,12 +230,10 @@ window.FIDGETFOLKS = {
      ------------------------------------------------------------------ */
   shop: {
     eyebrow: "The Shop",
-    title: "Pick something squishy",
+    title: "Pick your fidget",
     intro: "Drag, swipe or use the arrow keys to look along the row. Tap the one in the middle to open it.",
-    mouseTip: "With a mouse: click the row, then scroll to move along it.",
     calmLink: "Prefer a simple list? Show the simple grid",
-    calmLinkBack: "Want the fancy row back? Turn off Calm mode",
-    draftNote: "Product words are a draft for Stefano and a parent to edit.",
+    calmLinkBack: "Show the product row instead",
     stage: {
       carouselLabel: "FidgetFolks shop products",
       listLabel: "Products",
@@ -251,7 +255,6 @@ window.FIDGETFOLKS = {
       soldOutNote: "This one is sold out right now. Send us a message on Instagram if you would like one.",
       back: "Back",
       nextProduct: "Next",
-      hint: "Scroll to move, press Esc to leave",
       availability: {
         in: "In stock",
         few: "Few left",
@@ -290,7 +293,7 @@ window.FIDGETFOLKS = {
       long: "Hold the middle, twist, and let go. Watch it spin and wobble. Then try it on a different table and see what happens.",
       whatYouGet: "1 spinning top from the mixed fidget box.",
       photo: "assets/img/products/spinning-top.svg",
-      photoAlt: "Placeholder illustration of a mechanical gyro fidget with six blue arms",
+      photoAlt: "Drawing of a mechanical gyro fidget with six blue arms",
       photoNeeded: "Photo of the spinning top on a plain table",
       glow: "#D9941E",
       availability: "In stock"
@@ -304,7 +307,7 @@ window.FIDGETFOLKS = {
       long: "It bends in lots of places, so you can make letters, numbers and shapes. When you are done, flatten it out again.",
       whatYouGet: "1 twisty ruler from the mixed fidget box.",
       photo: "assets/img/products/twisty-ruler.svg",
-      photoAlt: "Placeholder illustration of a blue and white folding magic ruler",
+      photoAlt: "Drawing of a blue and white folding magic ruler",
       photoNeeded: "Photo of the twisty ruler on a plain table",
       glow: "#3E8ED0",
       availability: "In stock"
@@ -318,7 +321,7 @@ window.FIDGETFOLKS = {
       long: "A long snake made of small blocks. Twist them round one by one. There are lots of shapes to find.",
       whatYouGet: "1 snake puzzle from the mixed fidget box.",
       photo: "assets/img/products/snake-puzzle.svg",
-      photoAlt: "Placeholder illustration of a green and orange snake puzzle",
+      photoAlt: "Drawing of a green and orange snake puzzle",
       photoNeeded: "Photo of the snake puzzle on a plain table",
       glow: "#2FA36B",
       availability: "In stock"
@@ -332,7 +335,7 @@ window.FIDGETFOLKS = {
       long: "There is a little dino in the middle. Pull it, wiggle it, and let it spring back into shape.",
       whatYouGet: "1 stretchy dino cord from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/stretchy-dino.svg",
-      photoAlt: "Placeholder illustration of a green stretchy dino with a long tail",
+      photoAlt: "Drawing of a green stretchy dino with a long tail",
       photoNeeded: "Photo of the stretchy dino cord on a plain table",
       glow: "#7CB342",
       availability: "In stock"
@@ -346,7 +349,7 @@ window.FIDGETFOLKS = {
       long: "A soft rainbow cord. Twist it, pull it and see how long it gets. Then let it spring back.",
       whatYouGet: "1 rainbow stretchy cord from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/stretchy-string.svg",
-      photoAlt: "Placeholder illustration of a rainbow stretchy cord",
+      photoAlt: "Drawing of a rainbow stretchy cord",
       photoNeeded: "Photo of the stretchy string on a plain table",
       glow: "#D94F70",
       availability: "In stock"
@@ -360,7 +363,7 @@ window.FIDGETFOLKS = {
       long: "It goes on like a watch and comes off in a second. Press every bubble, then turn it over and start again.",
       whatYouGet: "1 pop bracelet from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/pop-bracelet.svg",
-      photoAlt: "Placeholder illustration of a rainbow pop bracelet",
+      photoAlt: "Drawing of a rainbow pop bracelet",
       photoNeeded: "Photo of the pop bracelet on a plain table",
       glow: "#8E5BD0",
       availability: "In stock"
@@ -374,7 +377,7 @@ window.FIDGETFOLKS = {
       long: "A stretchy tube inside a colourful net. Squeeze it, twist it, roll it between your hands, and watch it bounce back into shape.",
       whatYouGet: "1 mesh squeeze tube from the mixed fidget box. Colours may vary.",
       photo: "assets/img/products/marble-net-ball.svg",
-      photoAlt: "Placeholder illustration of a rainbow mesh squeeze tube",
+      photoAlt: "Drawing of a rainbow mesh squeeze tube",
       photoNeeded: "Photo of the mesh squeeze tube on a plain table",
       glow: "#2BA6A0",
       availability: "In stock"
@@ -384,11 +387,11 @@ window.FIDGETFOLKS = {
       category: "Fidget toy",
       name: "Mystery Fidget",
       price: 2,
-      short: "Surprise! One fidget picked from my box. You will not know which one until it arrives.",
-      long: "The rest of my big fidget box has stretchy figures, monster mochis, sensory rings, sticky balls and mini finger skateboards. Pick this card and we pick one for you.",
+      short: "Surprise! One fidget picked from Stefano's box. You will not know which one until it arrives.",
+      long: "The rest of Stefano's big fidget box has stretchy figures, monster mochis, sensory rings, sticky balls and mini finger skateboards. Pick this card and we pick one for you.",
       whatYouGet: "1 fidget picked at random: a stretchy figure, a monster mochi, a sensory ring, a sticky ball or a mini finger skateboard.",
       photo: "assets/img/products/mystery-fidget.svg",
-      photoAlt: "Placeholder illustration of a surprise bag with a monster mochi and a spiky ball",
+      photoAlt: "Drawing of a surprise bag with a monster mochi and a spiky ball",
       photoNeeded: "Photo of a few fidgets from the mixed box on a plain table",
       glow: "#C2703D",
       availability: "In stock"
@@ -401,10 +404,10 @@ window.FIDGETFOLKS = {
       name: "Mochi Squishy: Surprise Pick",
       price: 1,
       short: "Soft, squishy and slow to spring back. Squeeze it, stretch it, see what shape it makes.",
-      long: "My box has lots of different mochi designs: animals, fruit and other cute shapes. Each one is about 3–5 cm, so it fits in a pencil case.",
-      whatYouGet: "1 mochi squishy, picked at random from my box. About 3–5 cm.",
+      long: "Stefano's box has lots of different mochi designs: animals, fruit and other cute shapes. Each one is about 3–5 cm, so it fits in a pencil case.",
+      whatYouGet: "1 mochi squishy, picked at random from Stefano's box. About 3–5 cm.",
       photo: "assets/img/products/mochi-squishy.svg",
-      photoAlt: "Placeholder illustration of a mochi squishy whale and duck",
+      photoAlt: "Drawing of a mochi squishy whale and duck",
       photoNeeded: "Photo of a mochi squishy on a plain table",
       glow: "#E8798E",
       availability: "In stock"
@@ -420,7 +423,7 @@ window.FIDGETFOLKS = {
       long: "Round, soft and full of bubbles. Hook the clip on your school bag, your keys or your coat, and pop it wherever you go.",
       whatYouGet: "1 round pop keychain on a clip. About 4 cm wide. Colour picked at random.",
       photo: "assets/img/products/pop-keychain-round.svg",
-      photoAlt: "Placeholder illustration of a round blue pop keychain with three bubbles",
+      photoAlt: "Drawing of a round blue pop keychain with three bubbles",
       photoNeeded: "Photo of the round pop keychain on a plain table",
       glow: "#3F9BD9",
       availability: "In stock"
@@ -434,7 +437,7 @@ window.FIDGETFOLKS = {
       long: "A soft heart with a clip on top. Pop it on the bus, on the sofa, or wherever you are.",
       whatYouGet: "1 heart pop keychain on a clip. About 4 cm wide. Colour picked at random.",
       photo: "assets/img/products/pop-keychain-heart.svg",
-      photoAlt: "Placeholder illustration of a pink heart pop keychain with three bubbles",
+      photoAlt: "Drawing of a pink heart pop keychain with three bubbles",
       photoNeeded: "Photo of the heart pop keychain on a plain table",
       glow: "#E0517A",
       availability: "In stock"
@@ -448,7 +451,7 @@ window.FIDGETFOLKS = {
       long: "A little square of bubbles with a clip on top. It fits in your pocket and on your bag.",
       whatYouGet: "1 square pop keychain on a clip. About 4 cm wide. Colour picked at random.",
       photo: "assets/img/products/pop-keychain-square.svg",
-      photoAlt: "Placeholder illustration of a purple square pop keychain with four bubbles",
+      photoAlt: "Drawing of a purple square pop keychain with four bubbles",
       photoNeeded: "Photo of the square pop keychain on a plain table",
       glow: "#7C6CE0",
       availability: "In stock"
@@ -462,9 +465,9 @@ window.FIDGETFOLKS = {
       price: 2.5,
       short: "Smooth, cool, fits in your palm. Rub it, roll it, keep it in your pocket.",
       long: "A soft, smooth stone that fits in your palm. Hold it, roll it between your hands, or keep it in your pocket.",
-      whatYouGet: "1 sensory stone, picked at random from the pack of 12 silicone stones. 6 colours: purple, yellow, green, red, blue and orange. [PLACEHOLDER: stone size]",
+      whatYouGet: "1 sensory stone, picked at random from the pack of 12 silicone stones. 6 colours: purple, yellow, green, red, blue and orange.",
       photo: "assets/img/products/sensory-stone.svg",
-      photoAlt: "Placeholder illustration of three silicone sensory stones",
+      photoAlt: "Drawing of three silicone sensory stones",
       photoNeeded: "Photo of the sensory stones on a plain table",
       glow: "#39A0A8",
       availability: "In stock"
@@ -497,12 +500,13 @@ window.FIDGETFOLKS = {
      ------------------------------------------------------------------
      Each bundle has a name, what is inside, a price line and a list of
      versions. The price of each version is the sum of the single prices.
+     The party bag is the one exception: €4 for 1 bag saves €1 on the
+     single prices.
      ------------------------------------------------------------------ */
   bundles: {
     eyebrow: "Gift bundles",
     title: "Bundles to make someone smile",
-    intro: "A bundle puts a few things together. Pick the version you like. The price is the same as buying the items on their own.",
-    ideaLabel: "Idea {n}: {idea}",
+    intro: "A bundle puts a few things together. Pick the version you like. The party bag saves €1 per bag.",
     askLabel: "Add this bundle",
     variantLabel: "Pick your version",
     added: "Added to My reserve list. A grown-up will reply with the details.",
@@ -526,7 +530,7 @@ window.FIDGETFOLKS = {
         icon: "squishy",
         glow: "#E8798E",
         name: "Book + Mochi Squishy",
-        contents: "1 copy of Not Dumb, Just Different and 1 mochi squishy, picked at random from my box. The book comes in English, German, French or Italian.",
+        contents: "1 copy of Not Dumb, Just Different and 1 mochi squishy, picked at random from Stefano's box. The book comes in English, German, French or Italian.",
         priceLabel: "€6 with printed book · €4 with PDF",
         variants: [
           { label: "Printed book + 1 mochi squishy", price: 6 },
@@ -539,7 +543,7 @@ window.FIDGETFOLKS = {
         icon: "gift",
         glow: "#E0A021",
         name: "Party Bag",
-        contents: "Each bag has 1 fidget toy, 1 mochi squishy and 1 pop keychain. Pick 1 bag or a set of 5 bags for your party.",
+        contents: "Each bag has 1 fidget toy, 1 mochi squishy and 1 pop keychain. Pick 1 bag or a set of 5 bags for your party. Each bag saves €1.",
         priceLabel: "€4 for 1 bag · €20 for 5 bags",
         variants: [
           { label: "1 party bag", price: 4 },
@@ -560,6 +564,7 @@ window.FIDGETFOLKS = {
       { icon: "send", title: "Send your reserve list.", text: "Fill in the short form. A grown-up adds their email or phone." },
       { icon: "chat", title: "A grown-up from FidgetFolks replies.", text: "They will arrange payment and pick-up with you." }
     ],
+    collect: "Pick up or post. A grown-up agrees which one with you.",
     note: "No payment is taken on this website.",
     under18: "Under 18? Ask a grown-up to send the request."
   },
@@ -579,7 +584,7 @@ window.FIDGETFOLKS = {
      14. FOOTER
      ------------------------------------------------------------------ */
   footer: {
-    disclaimer: "FidgetFolks is not part of ISL, and New Diversity does not endorse it.",
+    disclaimer: "FidgetFolks is not part of ISL.",
     privacyLink: "Privacy and how orders work",
     copyright: "© 2026 FidgetFolks by Stefano",
     logoAlt: "FidgetFolks by Stefano"
@@ -606,7 +611,7 @@ window.FIDGETFOLKS = {
       },
       {
         heading: "How long we keep it",
-        text: "[PLACEHOLDER: how long the parent keeps order emails and details, for example 12 months]"
+        text: "We keep order emails and details for 6 months, then delete them."
       },
       {
         heading: "Cookies and tracking",
@@ -614,11 +619,11 @@ window.FIDGETFOLKS = {
       },
       {
         heading: "How to ask for deletion",
-        text: "Reply to the email from FidgetFolks, or send a direct message on Instagram @fidgetfolks_by_stefano, and ask us to delete your details. [PLACEHOLDER: add a parent contact for data requests here, if you want one]"
+        text: "Reply to the email from FidgetFolks, or send a direct message on Instagram @fidgetfolks_by_stefano, and ask us to delete your details."
       },
       {
         heading: "How orders work",
-        text: "Reserving is not a payment. No money is taken on this website. A parent confirms every order before anything is paid or picked up."
+        text: "Reserving is not a payment. No money is taken on this website. A parent confirms every order before anything is paid or picked up. Pick up or post: a grown-up agrees with you which one."
       }
     ]
   },
@@ -639,6 +644,7 @@ window.FIDGETFOLKS = {
     totalNoPrices: "Estimated total: [PLACEHOLDER: price]. You pay a grown-up later.",
     formTitle: "Send your reserve list",
     formIntro: "A grown-up from FidgetFolks will read this and reply. No payment is taken on this website.",
+    privacyNote: "Your details go to Formspree, a form service, and to a parent's inbox. We use them only to reply. To have them deleted, reply to our email or send us an Instagram message @fidgetfolks_by_stefano.",
     fields: {
       name: { label: "Your name", requiredError: "Please add your name." },
       contact: {
@@ -697,7 +703,7 @@ window.FIDGETFOLKS = {
       { value: "extra", label: "Extra big" }
     ],
     calmLabel: "Calm mode",
-    calmHint: "Turns off all motion and glow. Shows a simple product list.",
+    calmHint: "Turns off all motion and shows a simple product list.",
     calmOn: "Calm mode is on",
     calmOff: "Calm mode is off",
     calmForced: "Your device asks for less motion, so Calm mode stays on.",
